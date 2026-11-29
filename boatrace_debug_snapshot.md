@@ -2,7 +2,7 @@
 
 ## 🔴 現状: RED
 
-**生成**: 2026-11-30T06:00:01.501282+09:00
+**生成**: 2026-11-30T06:10:01.225941+09:00
 
 ### 次に取るべきアクション
 > RED最優先: PSI_DRIFT_DETECTED×18 (24h) → ログ/DB確認
@@ -18,85 +18,85 @@
 
 ## 🔧 AI デバッグキュー（このClaudeが対処）
 
-### 🔴 STRATEGY_CI_FAIL  ×26  [2026-11-29T23:34:05]
-- key: `STRATEGY_CI_FAIL|`
-- **FIX**: grid戦略のOOS CI下限<1.0→論文基準で赤字リスク。strategies.json確認
-
-### 🔴 PSI_DRIFT_DETECTED  ×59  [2026-11-29T23:01:03]
-- key: `PSI_DRIFT_DETECTED|`
-- **FIX**: ml_prob 分布の PSI>0.25→モデル入力の分布シフト。校正テーブル再生成 or モデル再学習を検討
-
-### 🟡 CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH  ×1  [2026-11-29T21:30:02]
-- key: `CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 4 件 (閾値 3)`
-- **FIX**: scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い
-
-### 🟡 CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH  ×1  [2026-11-29T21:00:03]
-- key: `CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 5 件 (閾値 3)`
-- **FIX**: scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い
-
-### 🟡 ANOMALY_SCRAPER_FAILURE_BURST  ×49  [2026-11-29T20:31:52]
-- key: `ANOMALY_SCRAPER_FAILURE_BURST|`
-- **FIX**: 直近1h でscraper 3-retry 全敗多発。boatrace.jp 側timeout / IP ban / DDoS
-
-### 🟡 CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH  ×1  [2026-11-29T20:30:02]
-- key: `CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 7 件 (閾値 3)`
-- **FIX**: scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い
-
-### 🟡 CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH  ×1  [2026-11-29T20:00:02]
-- key: `CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 8 件 (閾値 3)`
-- **FIX**: scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い
-
-### 🟡 ANOMALY_SCAN_FINAL_RATIO  ×3  [2026-11-29T17:39:47]
-- key: `ANOMALY_SCAN_FINAL_RATIO|`
-- **FIX**: scan→final成立率が7日baselineから2σ逸脱。scan/final window設定・odds取得タイミング
-
-### 🟡 CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH  ×1  [2026-11-29T12:30:02]
-- key: `CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 6 件 (閾値 3)`
-- **FIX**: scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い
-
-### 🟡 CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH  ×1  [2026-11-29T12:00:03]
-- key: `CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 9 件 (閾値 3)`
-- **FIX**: scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い
-
-### 🟡 ANOMALY_BET_VOLUME_DROP  ×19  [2026-11-29T09:00:39]
-- key: `ANOMALY_BET_VOLUME_DROP|`
-- **FIX**: 本日のbet数が7日baselineから2σ低下。戦略filter/ scan fix/run_cycle停止を疑え
-
-### ℹ️ INSUFFICIENT_SAMPLE  ×1  [2026-11-29T06:00:16]
-- key: `INSUFFICIENT_SAMPLE|S02_TETSUBAN: n=39<300 — v17 要件未達、ROI判定保留`
+### ℹ️ INSUFFICIENT_SAMPLE  ×1  [2026-11-30T06:00:06]
+- key: `INSUFFICIENT_SAMPLE|S02_TETSUBAN: n=40<300 — v17 要件未達、ROI判定保留`
 - **FIX**: N<300→運用継続でサンプル蓄積、数週間は判定保留
 
-### ℹ️ CALIBRATION_LIVE  ×1  [2026-11-29T06:00:16]
-- key: `CALIBRATION_LIVE|decile 0.30-0.40: n=18 pred=0.3177 actual=0.1111 gap=+0.2066`
-- **FIX**: bt別の予測確率vs実的中率の定期報告。判定ではなく参照用
-
-### ℹ️ ROI_STAT  ×1  [2026-11-29T06:00:16]
-- key: `ROI_STAT|S00: n=50 hit%=16.0% hit_CI[Bonf]=[6.2,35.5]% ROI=0.44 ROI_boot95=[0.15,0.81]`
+### ℹ️ ROI_STAT  ×1  [2026-11-30T06:00:06]
+- key: `ROI_STAT|S00: n=48 hit%=16.7% hit_CI[Bonf]=[6.4,36.8]% ROI=0.46 ROI_boot95=[0.15,0.83]`
 - **FIX**: 統計サマリ情報。判定ではなく参照用
 
-### ℹ️ INSUFFICIENT_SAMPLE  ×1  [2026-11-29T06:00:16]
-- key: `INSUFFICIENT_SAMPLE|S00: n=50<300 — v17 要件未達、ROI判定保留`
+### ℹ️ INSUFFICIENT_SAMPLE  ×1  [2026-11-30T06:00:06]
+- key: `INSUFFICIENT_SAMPLE|S00: n=48<300 — v17 要件未達、ROI判定保留`
 - **FIX**: N<300→運用継続でサンプル蓄積、数週間は判定保留
 
-### ℹ️ ROI_STAT  ×1  [2026-11-29T06:00:16]
-- key: `ROI_STAT|S01_NAKAANA1: n=78 hit%=35.9% hit_CI[Bonf]=[22.3,52.2]% ROI=0.95 ROI_boot95=[0.6`
+### ℹ️ ROI_STAT  ×1  [2026-11-30T06:00:06]
+- key: `ROI_STAT|S01_NAKAANA1: n=82 hit%=34.1% hit_CI[Bonf]=[21.1,50.1]% ROI=0.90 ROI_boot95=[0.5`
 - **FIX**: 統計サマリ情報。判定ではなく参照用
 
-### ℹ️ INSUFFICIENT_SAMPLE  ×1  [2026-11-29T06:00:16]
-- key: `INSUFFICIENT_SAMPLE|S01_NAKAANA1: n=78<300 — v17 要件未達、ROI判定保留`
+### ℹ️ INSUFFICIENT_SAMPLE  ×1  [2026-11-30T06:00:06]
+- key: `INSUFFICIENT_SAMPLE|S01_NAKAANA1: n=82<300 — v17 要件未達、ROI判定保留`
 - **FIX**: N<300→運用継続でサンプル蓄積、数週間は判定保留
 
-### ℹ️ ROI_STAT  ×1  [2026-11-29T06:00:16]
-- key: `ROI_STAT|S02_TETSUBAN: n=39 hit%=41.0% hit_CI[Bonf]=[21.9,63.3]% ROI=0.89 ROI_boot95=[0.4`
+### ℹ️ ROI_STAT  ×1  [2026-11-30T06:00:06]
+- key: `ROI_STAT|S02_TETSUBAN: n=40 hit%=40.0% hit_CI[Bonf]=[21.3,62.1]% ROI=0.87 ROI_boot95=[0.4`
 - **FIX**: 統計サマリ情報。判定ではなく参照用
 
-### 🟡 ORPHAN_SCAN  ×1  [2026-11-29T06:00:16]
-- key: `ORPHAN_SCAN|291 件の scan に final/retreat 追従無し`
+### 🟡 ORPHAN_SCAN  ×1  [2026-11-30T06:00:06]
+- key: `ORPHAN_SCAN|294 件の scan に final/retreat 追従無し`
 - **FIX**: scan 後 final も retreat も無い→当該レースの final 窓が短すぎ/fetch 失敗
 
-### ℹ️ DRIFT_BUCKET  ×1  [2026-11-29T06:00:16]
-- key: `DRIFT_BUCKET|drift -10%〜+10%: n=31 hit%=45.2% ROI=1.23 (コスト 6,700/回収 8,230)`
+### ℹ️ DRIFT_BUCKET  ×1  [2026-11-30T06:00:06]
+- key: `DRIFT_BUCKET|drift -10%〜+10%: n=32 hit%=43.8% ROI=1.19 (コスト 6,900/回収 8,230)`
 - **FIX**: ドリフト帯別 ROI 分析の情報。対策検討の材料
+
+### ℹ️ DRIFT_BUCKET  ×1  [2026-11-30T06:00:06]
+- key: `DRIFT_BUCKET|drift +10%〜+30%: n=20 hit%=20.0% ROI=0.53 (コスト 4,300/回収 2,280)`
+- **FIX**: ドリフト帯別 ROI 分析の情報。対策検討の材料
+
+### ℹ️ CALIBRATION_LIVE  ×1  [2026-11-30T06:00:06]
+- key: `CALIBRATION_LIVE|bt=win: n=170 pred=0.4730 actual=0.3059 error=+0.1671 (+35%) brier=0.2305 [OVERC`
+- **FIX**: bt別の予測確率vs実的中率の定期報告。判定ではなく参照用
+
+### ℹ️ CALIBRATION_LIVE  ×1  [2026-11-30T06:00:06]
+- key: `CALIBRATION_LIVE|S00(win): n=48 pred=0.4063 hit=0.1667 cal_err=+0.2397 brier=0.1882 BSS=-0.35 ROI`
+- **FIX**: bt別の予測確率vs実的中率の定期報告。判定ではなく参照用
+
+### ℹ️ CALIBRATION_LIVE  ×1  [2026-11-30T06:00:06]
+- key: `CALIBRATION_LIVE|S01_NAKAANA1(win): n=82 pred=0.4780 hit=0.3415 cal_err=+0.1366 brier=0.2348 BSS=`
+- **FIX**: bt別の予測確率vs実的中率の定期報告。判定ではなく参照用
+
+### ℹ️ CALIBRATION_LIVE  ×1  [2026-11-30T06:00:06]
+- key: `CALIBRATION_LIVE|S02_TETSUBAN(win): n=40 pred=0.5425 hit=0.4000 cal_err=+0.1425 brier=0.2723 BSS=`
+- **FIX**: bt別の予測確率vs実的中率の定期報告。判定ではなく参照用
+
+### ℹ️ CALIBRATION_LIVE  ×1  [2026-11-30T06:00:06]
+- key: `CALIBRATION_LIVE|decile 0.30-0.40: n=20 pred=0.3177 actual=0.1000 gap=+0.2177`
+- **FIX**: bt別の予測確率vs実的中率の定期報告。判定ではなく参照用
+
+### ℹ️ CALIBRATION_LIVE  ×1  [2026-11-30T06:00:06]
+- key: `CALIBRATION_LIVE|decile 0.40-0.50: n=47 pred=0.4410 actual=0.3404 gap=+0.1006`
+- **FIX**: bt別の予測確率vs実的中率の定期報告。判定ではなく参照用
+
+### ℹ️ CALIBRATION_LIVE  ×1  [2026-11-30T06:00:06]
+- key: `CALIBRATION_LIVE|decile 0.50+: n=97 pred=0.5430 actual=0.3505 gap=+0.1925`
+- **FIX**: bt別の予測確率vs実的中率の定期報告。判定ではなく参照用
+
+### 🟡 PAYOUT_RATIO_WEIRD  ×1  [2026-11-30T06:00:04]
+- key: `PAYOUT_RATIO_WEIRD|pid=3451 bet=200 odds=3.8 payout=1280 ratio=1.68`
+- **FIX**: 同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視
+
+### 🟡 PAYOUT_RATIO_WEIRD  ×1  [2026-11-30T06:00:04]
+- key: `PAYOUT_RATIO_WEIRD|pid=3482 bet=300 odds=6.3 payout=510 ratio=0.27`
+- **FIX**: 同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視
+
+### 🟡 PAYOUT_RATIO_WEIRD  ×1  [2026-11-30T06:00:04]
+- key: `PAYOUT_RATIO_WEIRD|pid=3495 bet=200 odds=2.0 payout=520 ratio=1.30`
+- **FIX**: 同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視
+
+### 🟡 PAYOUT_RATIO_WEIRD  ×1  [2026-11-30T06:00:04]
+- key: `PAYOUT_RATIO_WEIRD|pid=3502 bet=300 odds=7.0 payout=480 ratio=0.23`
+- **FIX**: 同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視
 
 
 以下、詳細セクション（通常読み飛ばし可）
@@ -107,7 +107,7 @@
 - strategies.json md5: `06b22dd935785e7947bf9c0f170b69a3`
 - numpy=2.4.4 lightgbm=4.6.0 scipy=1.17.1
 - **calibration_applied**: True ← predictor.py が校正を呼んでるか
-- DB: 18.94MB / last modified 2026-11-30T06:00:03.256220+09:00
+- DB: 18.94MB / last modified 2026-11-30T06:00:10.927320+09:00
 
 ### データファイル存在確認
 | file | exists | md5 | size |
@@ -228,6 +228,8 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ## 直近アラート (24h・新しい順)
 ```
+[06:00:04] STRATEGY_CI_FAIL: {"ci_lo": null, "kind": "STRATEGY_CI_FAIL", "sid": "S02_TETSUBAN"}
+[06:00:04] PSI_DRIFT_DETECTED: {"bt": "win", "kind": "PSI_DRIFT_DETECTED", "n_baseline": 116, "n_recent": 54, "psi": 0.295}
 [23:56:03] FINAL_MISSING: {"deadline": "2026-11-29T20:25:00+09:00", "kind": "FINAL_MISSING", "nid": "2026112919072025", "sid": "S00"}
 [23:53:03] FINAL_MISSING: {"deadline": "2026-11-29T13:07:00+09:00", "kind": "FINAL_MISSING", "nid": "2026112923101307", "sid": "S00"}
 [23:53:03] FINAL_MISSING: {"deadline": "2026-11-29T12:04:00+09:00", "kind": "FINAL_MISSING", "nid": "2026112923081204", "sid": "S00"}
@@ -236,8 +238,6 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 [23:43:03] PSI_DRIFT_DETECTED: {"bt": "win", "kind": "PSI_DRIFT_DETECTED", "n_baseline": 116, "n_recent": 54, "psi": 0.295}
 [23:34:03] STRATEGY_CI_FAIL: {"ci_lo": null, "kind": "STRATEGY_CI_FAIL", "sid": "S02_TETSUBAN"}
 [23:34:03] FINAL_MISSING: {"deadline": "2026-11-29T12:50:00+09:00", "kind": "FINAL_MISSING", "nid": "2026112905061250", "sid": "S02_TETSUBAN"}
-[23:32:03] FINAL_MISSING: {"deadline": "2026-11-29T15:41:00+09:00", "kind": "FINAL_MISSING", "nid": "2026112924021541", "sid": "S01_NAKAANA1"}
-[23:32:03] FINAL_MISSING: {"deadline": "2026-11-29T15:41:00+09:00", "kind": "FINAL_MISSING", "nid": "2026112924021541", "sid": "S00"}
 ```
 
 ## 本日残レース: 0件
@@ -333,4 +333,4 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 | 3f | ∞ | ⚠️fallback | 0 | 0.25 |
 
 ---
-_auto-generated by claude_snapshot.py at 2026-11-30T06:00:01.501282+09:00_
+_auto-generated by claude_snapshot.py at 2026-11-30T06:10:01.225941+09:00_
