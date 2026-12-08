@@ -2,7 +2,7 @@
 
 ## 🔴 現状: RED
 
-**生成**: 2026-12-08T18:20:02.198220+09:00
+**生成**: 2026-12-08T18:30:01.557627+09:00
 
 ### 次に取るべきアクション
 > RED最優先: CRITICAL_ODDS_COLLAPSE×1 (24h) → ログ/DB確認
@@ -10,8 +10,8 @@
 ### 検出された問題
 - 🟡 FINAL_MISSING×80 (24h)
 - 🔴 PSI_DRIFT_DETECTED×28 (24h)
-- 🔴 STRATEGY_CI_FAIL×18 (24h)
 - 🔴 CALIBRATION_DRIFT×17 (24h)
+- 🔴 STRATEGY_CI_FAIL×17 (24h)
 - 🔴 CRITICAL_ODDS_COLLAPSE×1 (24h)
 - 🔴 alert_manager dispatch 失敗確定 1件（手動確認必要）
 
@@ -19,11 +19,11 @@
 
 ## 🔧 AI デバッグキュー（このClaudeが対処）
 
-### 🔴 PSI_DRIFT_DETECTED  ×6  [2026-12-08T18:13:46]
+### 🔴 PSI_DRIFT_DETECTED  ×13  [2026-12-08T18:13:46]
 - key: `PSI_DRIFT_DETECTED|`
 - **FIX**: ml_prob 分布の PSI>0.25→モデル入力の分布シフト。校正テーブル再生成 or モデル再学習を検討
 
-### 🔴 STRATEGY_CI_FAIL  ×6  [2026-12-08T18:13:46]
+### 🔴 STRATEGY_CI_FAIL  ×13  [2026-12-08T18:13:46]
 - key: `STRATEGY_CI_FAIL|`
 - **FIX**: grid戦略のOOS CI下限<1.0→論文基準で赤字リスク。strategies.json確認
 
@@ -31,7 +31,7 @@
 - key: `CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 6 件 (閾値 3)`
 - **FIX**: scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い
 
-### 🟡 ANOMALY_SCRAPER_FAILURE_BURST  ×28  [2026-12-08T17:34:24]
+### 🟡 ANOMALY_SCRAPER_FAILURE_BURST  ×35  [2026-12-08T17:34:24]
 - key: `ANOMALY_SCRAPER_FAILURE_BURST|`
 - **FIX**: 直近1h でscraper 3-retry 全敗多発。boatrace.jp 側timeout / IP ban / DDoS
 
@@ -108,7 +108,7 @@
 - strategies.json md5: `06b22dd935785e7947bf9c0f170b69a3`
 - numpy=2.4.4 lightgbm=4.6.0 scipy=1.17.1
 - **calibration_applied**: True ← predictor.py が校正を呼んでるか
-- DB: 19.36MB / last modified 2026-12-08T18:19:05.810158+09:00
+- DB: 19.36MB / last modified 2026-12-08T18:29:09.780509+09:00
 
 ### データファイル存在確認
 | file | exists | md5 | size |
@@ -151,27 +151,33 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ### 直近 run_cycle ログ (末尾)
 ```
- 'A': 200, 'B': 100} default=100
-2026-12-08 18:17:04,650 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-08 18:17:04,712 [INFO] predictor: Models loaded OK
-2026-12-08 18:17:34,133 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/odds3t?rno=8&jcd=19&hd=20261208: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s
-2026-12-08 18:17:43,435 [INFO] scraper: odds3t: 120/120 parsed
-2026-12-08 18:17:53,538 [INFO] scraper: odds3f: 20/20 parsed
-2026-12-08 18:18:03,710 [INFO] scraper: odds2t: 30/30 parsed
-2026-12-08 18:18:03,711 [INFO] scraper: odds2f: 12/15 parsed
-2026-12-08 18:18:14,723 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/oddstf?rno=8&jcd=19&hd=20261208: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s
-2026-12-08 18:18:25,857 [WARNING] scraper: fetch error (2/3): https://www.boatrace.jp/owpc/pc/race/oddstf?rno=8&jcd=19&hd=20261208: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 3s
-2026-12-08 18:18:38,038 [INFO] scraper: odds_win: 6/6 parsed
-2026-12-08 18:18:38,038 [INFO] scraper: fetch_race 19/8: boats=6 odds=188/191
-2026-12-08 18:18:38,042 [INFO] predictor: CALIBRATION_MODE=on
-2026-12-08 18:18:38,042 [INFO] predictor: combos: {'win': 6, '2t': 30, '3t': 120}
-2026-12-08 18:18:38,046 [INFO] run_cycle: fetched 19/8 [scan]: 156 combos
-2026-12-08 18:18:38,161 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-08 18:19:03,850 [INFO] run_cycle: === run_cycle 18:19:03 ===
-2026-12-08 18:19:03,850 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-08 18:19:03,850 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-08 18:19:03,908 [INFO] predictor: Models loaded OK
-2026-12-08 18:19:03,910 [INFO] run_cycle: run_cycle done: 0 notifications
+ rno=8
+2026-12-08 18:25:49,914 [WARNING] run_cycle: fetch None: 15/8
+2026-12-08 18:25:49,914 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-08 18:26:04,021 [INFO] run_cycle: === run_cycle 18:26:04 ===
+2026-12-08 18:26:04,022 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-08 18:26:04,022 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-08 18:26:04,054 [INFO] predictor: Models loaded OK
+2026-12-08 18:26:32,771 [INFO] scraper: odds3t: 120/120 parsed
+2026-12-08 18:26:42,888 [INFO] scraper: odds3f: 20/20 parsed
+2026-12-08 18:26:53,006 [INFO] scraper: odds2t: 30/30 parsed
+2026-12-08 18:26:53,353 [INFO] scraper: odds2f: 15/15 parsed
+2026-12-08 18:27:03,454 [INFO] scraper: odds_win: 6/6 parsed
+2026-12-08 18:27:03,454 [INFO] scraper: fetch_race 15/8: boats=6 odds=191/191
+2026-12-08 18:27:03,458 [INFO] predictor: CALIBRATION_MODE=on
+2026-12-08 18:27:03,458 [INFO] predictor: combos: {'win': 6, '2t': 30, '3t': 120}
+2026-12-08 18:27:03,462 [INFO] run_cycle: fetched 15/8 [scan]: 156 combos
+2026-12-08 18:27:03,587 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-08 18:28:04,509 [INFO] run_cycle: === run_cycle 18:28:04 ===
+2026-12-08 18:28:04,509 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-08 18:28:04,509 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-08 18:28:04,582 [INFO] predictor: Models loaded OK
+2026-12-08 18:28:04,703 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-08 18:29:04,518 [INFO] run_cycle: === run_cycle 18:29:04 ===
+2026-12-08 18:29:04,518 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-08 18:29:04,518 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-08 18:29:04,549 [INFO] predictor: Models loaded OK
+2026-12-08 18:29:04,551 [INFO] run_cycle: run_cycle done: 0 notifications
 
 ```
 
@@ -211,8 +217,8 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
   ANOMALY_SCRAPER_FAILURE_BURST: 195
   FINAL_MISSING: 80
   PSI_DRIFT_DETECTED: 28
-  STRATEGY_CI_FAIL: 18
   CALIBRATION_DRIFT: 17
+  STRATEGY_CI_FAIL: 17
   ANOMALY_BET_VOLUME_DROP: 1
   CRITICAL_ODDS_COLLAPSE: 1
 ```
@@ -220,28 +226,28 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ## 戦略別 ROI (7日)
 | sid | n | hits | cost | payout | PL | ROI |
 |---|---|---|---|---|---|---|
-| S00 | 8 | 1 | 2,400 | 540 | -1,860 | 0.225 |
+| S00 | 7 | 1 | 2,100 | 540 | -1,560 | 0.257 |
 | S01_NAKAANA1 | 11 | 2 | 2,200 | 740 | -1,460 | 0.336 |
 | S02_TETSUBAN | 12 | 6 | 2,400 | 1,540 | -860 | 0.642 |
 
 ## 直近アラート (24h・新しい順)
 ```
+[18:29:04] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 4, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 443}
+[18:28:04] FINAL_MISSING: {"deadline": "2026-12-08T13:56:00+09:00", "kind": "FINAL_MISSING", "nid": "2026120813081356", "sid": "S01_NAKAANA1"}
+[18:28:04] FINAL_MISSING: {"deadline": "2026-12-08T13:56:00+09:00", "kind": "FINAL_MISSING", "nid": "2026120813081356", "sid": "S00"}
+[18:28:04] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 4, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 442}
+[18:27:03] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 4, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 447}
+[18:25:49] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 5, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 442}
+[18:24:05] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 5, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 440}
+[18:22:15] PSI_DRIFT_DETECTED: {"bt": "win", "kind": "PSI_DRIFT_DETECTED", "n_baseline": 131, "n_recent": 30, "psi": 0.743}
+[18:22:15] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 5, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 439}
 [18:18:38] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 5, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 436}
-[18:16:03] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 7, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 440}
-[18:15:04] FINAL_MISSING: {"deadline": "2026-12-08T16:43:00+09:00", "kind": "FINAL_MISSING", "nid": "2026120815041643", "sid": "S00"}
-[18:15:04] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 7, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 438}
-[18:14:04] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 7, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 443}
-[18:13:45] STRATEGY_CI_FAIL: {"ci_lo": null, "kind": "STRATEGY_CI_FAIL", "sid": "S02_TETSUBAN"}
-[18:13:45] FINAL_MISSING: {"deadline": "2026-12-08T12:38:00+09:00", "kind": "FINAL_MISSING", "nid": "2026120810091238", "sid": "S00"}
-[18:13:45] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 7, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 441}
-[18:09:04] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 7, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 439}
-[18:08:04] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 7, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 447}
 ```
 
-## 本日残レース: 15件
+## 本日残レース: 14件
 
 ## 本日nidレジャー（ID単位完遂突合せ）
-- race_schedule: 132件 登録 / 117件 締切済
+- race_schedule: 132件 登録 / 118件 締切済
 - 通知発射: scan=16 nid / final=12 nid / result=4 nid
 - predictions: 5 / うち結果DB記録済: 5
 - ✅ 結果DBあるが通知未発射: 0件 `tools/backfill_result_notifications.py` で救済可
@@ -269,7 +275,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 | bt | n | avg | min | max | down10 | collapse(≤-30%) | any_large(≥10%) |
 |---|---|---|---|---|---|---|---|
-| win | 11 | -2.2% | -31.7% | +21.4% | 3 | 1 | 5 |
+| win | 10 | -1.1% | -31.7% | +21.4% | 2 | 1 | 4 |
 
 ## 校正テーブル合格状況
 
@@ -334,4 +340,4 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 | 3f | ∞ | ⚠️fallback | 0 | 0.25 |
 
 ---
-_auto-generated by claude_snapshot.py at 2026-12-08T18:20:02.198220+09:00_
+_auto-generated by claude_snapshot.py at 2026-12-08T18:30:01.557627+09:00_
