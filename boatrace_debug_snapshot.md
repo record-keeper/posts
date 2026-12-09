@@ -2,15 +2,15 @@
 
 ## 🔴 現状: RED
 
-**生成**: 2026-12-09T21:10:01.532011+09:00
+**生成**: 2026-12-09T21:20:01.739290+09:00
 
 ### 次に取るべきアクション
 > RED最優先: PSI_DRIFT_DETECTED×23 (24h) → ログ/DB確認
 
 ### 検出された問題
-- 🟡 FINAL_MISSING×69 (24h)
+- 🟡 FINAL_MISSING×66 (24h)
 - 🔴 PSI_DRIFT_DETECTED×23 (24h)
-- 🔴 STRATEGY_CI_FAIL×17 (24h)
+- 🔴 STRATEGY_CI_FAIL×16 (24h)
 - 🟡 LARGE_ODDS_DRIFT×1 (24h)
 - 🔴 alert_manager dispatch 失敗確定 1件（手動確認必要）
 
@@ -26,11 +26,11 @@
 - key: `CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 4 件 (閾値 3)`
 - **FIX**: scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い
 
-### 🔴 PSI_DRIFT_DETECTED  ×37  [2026-12-09T20:28:07]
+### 🔴 PSI_DRIFT_DETECTED  ×47  [2026-12-09T20:28:07]
 - key: `PSI_DRIFT_DETECTED|`
 - **FIX**: ml_prob 分布の PSI>0.25→モデル入力の分布シフト。校正テーブル再生成 or モデル再学習を検討
 
-### 🔴 STRATEGY_CI_FAIL  ×37  [2026-12-09T20:28:07]
+### 🔴 STRATEGY_CI_FAIL  ×47  [2026-12-09T20:28:07]
 - key: `STRATEGY_CI_FAIL|`
 - **FIX**: grid戦略のOOS CI下限<1.0→論文基準で赤字リスク。strategies.json確認
 
@@ -107,7 +107,7 @@
 - strategies.json md5: `06b22dd935785e7947bf9c0f170b69a3`
 - numpy=2.4.4 lightgbm=4.6.0 scipy=1.17.1
 - **calibration_applied**: True ← predictor.py が校正を呼んでるか
-- DB: 19.42MB / last modified 2026-12-09T21:09:03.845681+09:00
+- DB: 19.42MB / last modified 2026-12-09T21:19:05.082005+09:00
 
 ### データファイル存在確認
 | file | exists | md5 | size |
@@ -150,30 +150,30 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ### 直近 run_cycle ログ (末尾)
 ```
-13 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-09 21:05:03,713 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-09 21:05:03,747 [INFO] predictor: Models loaded OK
-2026-12-09 21:05:03,749 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-09 21:06:03,751 [INFO] run_cycle: === run_cycle 21:06:03 ===
-2026-12-09 21:06:03,751 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-09 21:06:03,751 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-09 21:06:03,783 [INFO] predictor: Models loaded OK
-2026-12-09 21:06:03,785 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-09 21:07:04,491 [INFO] run_cycle: === run_cycle 21:07:04 ===
-2026-12-09 21:07:04,491 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-09 21:07:04,491 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-09 21:07:04,522 [INFO] predictor: Models loaded OK
-2026-12-09 21:07:04,524 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-09 21:08:03,664 [INFO] run_cycle: === run_cycle 21:08:03 ===
-2026-12-09 21:08:03,664 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-09 21:08:03,664 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-09 21:08:03,695 [INFO] predictor: Models loaded OK
-2026-12-09 21:08:03,697 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-09 21:09:03,452 [INFO] run_cycle: === run_cycle 21:09:03 ===
-2026-12-09 21:09:03,453 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-09 21:09:03,453 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-09 21:09:03,483 [INFO] predictor: Models loaded OK
-2026-12-09 21:09:03,485 [INFO] run_cycle: run_cycle done: 0 notifications
+17 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-09 21:15:03,417 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-09 21:15:03,449 [INFO] predictor: Models loaded OK
+2026-12-09 21:15:03,451 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-09 21:16:04,020 [INFO] run_cycle: === run_cycle 21:16:04 ===
+2026-12-09 21:16:04,020 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-09 21:16:04,020 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-09 21:16:04,150 [INFO] predictor: Models loaded OK
+2026-12-09 21:16:04,152 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-09 21:17:04,320 [INFO] run_cycle: === run_cycle 21:17:04 ===
+2026-12-09 21:17:04,320 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-09 21:17:04,320 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-09 21:17:04,354 [INFO] predictor: Models loaded OK
+2026-12-09 21:17:04,356 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-09 21:18:03,657 [INFO] run_cycle: === run_cycle 21:18:03 ===
+2026-12-09 21:18:03,658 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-09 21:18:03,658 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-09 21:18:03,687 [INFO] predictor: Models loaded OK
+2026-12-09 21:18:03,689 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-09 21:19:03,788 [INFO] run_cycle: === run_cycle 21:19:03 ===
+2026-12-09 21:19:03,788 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-09 21:19:03,788 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-09 21:19:03,819 [INFO] predictor: Models loaded OK
+2026-12-09 21:19:03,821 [INFO] run_cycle: run_cycle done: 0 notifications
 
 ```
 
@@ -211,9 +211,9 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ## アラート件数 (24h・種類別)
 ```
   ANOMALY_SCRAPER_FAILURE_BURST: 254
-  FINAL_MISSING: 69
+  FINAL_MISSING: 66
   PSI_DRIFT_DETECTED: 23
-  STRATEGY_CI_FAIL: 17
+  STRATEGY_CI_FAIL: 16
   ANOMALY_BET_VOLUME_DROP: 3
   ANOMALY_SCAN_FINAL_RATIO: 2
   LARGE_ODDS_DRIFT: 1
@@ -336,4 +336,4 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 | 3f | ∞ | ⚠️fallback | 0 | 0.25 |
 
 ---
-_auto-generated by claude_snapshot.py at 2026-12-09T21:10:01.532011+09:00_
+_auto-generated by claude_snapshot.py at 2026-12-09T21:20:01.739290+09:00_
