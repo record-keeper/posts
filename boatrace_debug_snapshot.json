@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T11:40:01.821101+09:00",
+  "generated_at": "2026-12-11T11:50:01.202131+09:00",
   "sections": {
     "environment": {
       "git_sha": "<error: Command '['git', '-C', '/opt/boa",
@@ -32,10 +32,10 @@
       "version_pandas": "3.0.2",
       "calibration_applied": true,
       "crontab": "# boatrace_v2 - managed by めう/Claude\nSHELL=/bin/bash\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n\n# 1分毎: 統合サイクル (run_cycle.py, flock で並行実行防止)\n* 8-23 * * * cd /opt/boatrace_v2 && flock -n /var/lock/run_cycle.lock /opt/boatrace/venv/bin/python3 run_cycle.py >> logs/run_cycle.log 2>&1\n\n# 10分毎: pending alert flush\n*/10 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 dispatch_pending.py >> logs/dispatch.log 2>&1\n\n# 10分毎: snapshot 生成 + GitHub 同期 (Claude 次セッション用)\n*/10 * * * * cd /opt/boatrace_v2 && bash sync_snapshot_to_github.sh >> logs/sync_snapshot.log 2>&1\n\n# 5分毎: 結果取得\n*/5 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 record_results.py >> logs/results.log 2>&1\n\n# 30分毎: health check\n*/30 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 health.py >> logs/health.log 2>&1\n\n# 6時: 日次総合検査\n0 6 * * *  cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 verify_all.py >> logs/verify_all.log 2>&1\n\n# 0時: 日次集計\n5 0 * * *  cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 daily_summary.py >> logs/daily.log 2>&1\n0 3 * * * find /opt -maxdepth 1 -name \"boatrace_v2.bak_*\" -mtime +7 -exec rm -rf {} \\; # backup cleanup\n\n# 30分毎: コード/DB anti-pattern 検査→alert 流入（HOOK level 自動検出）\n*/30 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 tools/audit_and_emit_alerts.py >> logs/audit.log 2>&1",
-      "db_size_mb": 19.54,
-      "db_mtime": "2026-12-11T11:37:11.180320+09:00",
-      "run_cycle_log_mtime": "2026-12-11T11:39:45.697252+09:00",
-      "log_tail": "onPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 3s\n2026-12-11 11:36:00,320 [INFO] scraper: odds_win: 6/6 parsed\n2026-12-11 11:36:00,320 [INFO] scraper: fetch_race 02/3: boats=6 odds=71/191\n2026-12-11 11:36:00,321 [INFO] predictor: CALIBRATION_MODE=on\n2026-12-11 11:36:00,321 [INFO] predictor: combos: {'win': 6, '2t': 30}\n2026-12-11 11:36:00,323 [INFO] run_cycle: fetched 02/3 [scan]: 36 combos\n2026-12-11 11:36:11,453 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/racelist?rno=7&jcd=10&hd=20261211: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s\n2026-12-11 11:36:42,147 [INFO] scraper: odds3t: 120/120 parsed\n2026-12-11 11:36:51,238 [INFO] scraper: odds3f: 20/20 parsed\n2026-12-11 11:37:01,374 [INFO] scraper: odds2t: 30/30 parsed\n2026-12-11 11:37:01,376 [INFO] scraper: odds2f: 15/15 parsed\n2026-12-11 11:37:10,462 [INFO] scraper: odds_win: 6/6 parsed\n2026-12-11 11:37:10,463 [INFO] scraper: fetch_race 10/7: boats=6 odds=191/191\n2026-12-11 11:37:10,465 [INFO] predictor: CALIBRATION_MODE=on\n2026-12-11 11:37:10,465 [INFO] predictor: combos: {'win': 6, '2t': 30, '3t': 120}\n2026-12-11 11:37:10,469 [INFO] run_cycle: fetched 10/7 [scan]: 156 combos\n2026-12-11 11:37:10,584 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-11 11:38:03,662 [INFO] run_cycle: === run_cycle 11:38:03 ===\n2026-12-11 11:38:03,662 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-11 11:38:03,663 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-11 11:38:03,694 [INFO] predictor: Models loaded OK\n2026-12-11 11:38:34,009 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/odds3t?rno=7&jcd=10&hd=20261211: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s\n2026-12-11 11:38:44,134 [INFO] scraper: odds3t: 120/120 parsed\n2026-12-11 11:38:54,235 [INFO] scraper: odds3f: 20/20 parsed\n2026-12-11 11:39:04,312 [INFO] scraper: odds2t: 30/30 parsed\n2026-12-11 11:39:04,313 [INFO] scraper: odds2f: 15/15 parsed\n2026-12-11 11:39:15,326 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/oddstf?rno=7&jcd=10&hd=20261211: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s\n2026-12-11 11:39:24,463 [INFO] scraper: odds_win: 6/6 parsed\n2026-12-11 11:39:24,464 [INFO] scraper: fetch_race 10/7: boats=6 odds=191/191\n2026-12-11 11:39:24,467 [INFO] predictor: CALIBRATION_MODE=on\n2026-12-11 11:39:24,467 [INFO] predictor: combos: {'win': 6, '2t': 30, '3t': 120}\n2026-12-11 11:39:24,471 [INFO] run_cycle: fetched 10/7 [final]: 156 combos\n2026-12-11 11:39:45,697 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/beforeinfo?rno=4&jcd=11&hd=20261211: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s\n"
+      "db_size_mb": 19.55,
+      "db_mtime": "2026-12-11T11:49:37.622396+09:00",
+      "run_cycle_log_mtime": "2026-12-11T11:49:37.140390+09:00",
+      "log_tail": "', port=443): Read timed out. (read timeout=10), retry in 1s\n2026-12-11 11:47:02,998 [INFO] scraper: odds3t: 120/120 parsed\n2026-12-11 11:47:14,011 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/odds3f?rno=4&jcd=13&hd=20261211: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s\n2026-12-11 11:47:23,234 [INFO] scraper: odds3f: 20/20 parsed\n2026-12-11 11:47:32,318 [INFO] scraper: odds2t: 30/30 parsed\n2026-12-11 11:47:32,319 [INFO] scraper: odds2f: 15/15 parsed\n2026-12-11 11:47:41,413 [INFO] scraper: odds_win: 6/6 parsed\n2026-12-11 11:47:41,413 [INFO] scraper: fetch_race 13/4: boats=6 odds=191/191\n2026-12-11 11:47:41,416 [INFO] predictor: CALIBRATION_MODE=on\n2026-12-11 11:47:41,416 [INFO] predictor: combos: {'win': 6, '2t': 30, '3t': 120}\n2026-12-11 11:47:41,420 [INFO] run_cycle: fetched 13/4 [scan]: 156 combos\n2026-12-11 11:47:41,528 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-11 11:48:03,088 [INFO] run_cycle: === run_cycle 11:48:03 ===\n2026-12-11 11:48:03,088 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-11 11:48:03,088 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-11 11:48:03,121 [INFO] predictor: Models loaded OK\n2026-12-11 11:48:32,479 [INFO] scraper: odds3t: 120/120 parsed\n2026-12-11 11:48:41,577 [INFO] scraper: odds3f: 20/20 parsed\n2026-12-11 11:48:52,590 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/odds2tf?rno=8&jcd=23&hd=20261211: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s\n2026-12-11 11:49:01,784 [INFO] scraper: odds2t: 30/30 parsed\n2026-12-11 11:49:01,787 [INFO] scraper: odds2f: 15/15 parsed\n2026-12-11 11:49:12,799 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/oddstf?rno=8&jcd=23&hd=20261211: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s\n2026-12-11 11:49:23,864 [WARNING] scraper: fetch error (2/3): https://www.boatrace.jp/owpc/pc/race/oddstf?rno=8&jcd=23&hd=20261211: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 3s\n2026-12-11 11:49:36,917 [WARNING] scraper: fetch error (3/3): https://www.boatrace.jp/owpc/pc/race/oddstf?rno=8&jcd=23&hd=20261211: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 9s\n2026-12-11 11:49:36,917 [ERROR] scraper: fetch failed after 3 retries: https://www.boatrace.jp/owpc/pc/race/oddstf?rno=8&jcd=23&hd=20261211\n2026-12-11 11:49:36,917 [INFO] scraper: fetch_race 23/8: boats=6 odds=185/191\n2026-12-11 11:49:36,922 [INFO] predictor: CALIBRATION_MODE=on\n2026-12-11 11:49:36,922 [INFO] predictor: combos: {'2t': 30, '3t': 120}\n2026-12-11 11:49:36,926 [INFO] run_cycle: fetched 23/8 [final]: 150 combos\n2026-12-11 11:49:37,141 [INFO] run_cycle: run_cycle done: 0 notifications\n"
     },
     "strategies_active": [
       {
@@ -107,23 +107,23 @@
       {
         "target": "mirror",
         "ok": 1,
-        "c": 29
+        "c": 26
       },
       {
         "target": "primary",
         "ok": 1,
-        "c": 29
+        "c": 26
       }
     ],
     "phases_24h": {
       "final": 6,
-      "result": 4,
-      "scan": 19
+      "result": 3,
+      "scan": 17
     },
     "alerts_24h": [
       {
         "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
-        "c": 225
+        "c": 226
       },
       {
         "kind": "FINAL_MISSING",
@@ -131,11 +131,11 @@
       },
       {
         "kind": "PSI_DRIFT_DETECTED",
-        "c": 21
+        "c": 20
       },
       {
         "kind": "ANOMALY_SCAN_FINAL_RATIO",
-        "c": 18
+        "c": 17
       },
       {
         "kind": "STRATEGY_CI_FAIL",
@@ -187,6 +187,21 @@
     "recent_alerts": [
       {
         "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
+        "detail": "{\"failures_1h\": 8, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 497}",
+        "detected_at": "2026-12-11T11:49:37.178363+09:00"
+      },
+      {
+        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
+        "detail": "{\"failures_1h\": 8, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 494}",
+        "detected_at": "2026-12-11T11:47:41.559659+09:00"
+      },
+      {
+        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
+        "detail": "{\"failures_1h\": 9, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 493}",
+        "detected_at": "2026-12-11T11:43:17.562587+09:00"
+      },
+      {
+        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
         "detail": "{\"failures_1h\": 9, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 495}",
         "detected_at": "2026-12-11T11:37:10.614684+09:00"
       },
@@ -219,27 +234,12 @@
         "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
         "detail": "{\"failures_1h\": 9, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 485}",
         "detected_at": "2026-12-11T11:09:55.637632+09:00"
-      },
-      {
-        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
-        "detail": "{\"failures_1h\": 8, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 480}",
-        "detected_at": "2026-12-11T11:05:54.136754+09:00"
-      },
-      {
-        "kind": "ANOMALY_BET_VOLUME_DROP",
-        "detail": "{\"baseline_mean\": 1.9, \"baseline_n_days\": 7, \"baseline_stdev\": 0.7, \"hour\": 11, \"kind\": \"ANOMALY_BET_VOLUME_DROP\", \"today_so_far\": 0, \"z_score\": -2.69}",
-        "detected_at": "2026-12-11T11:05:54.136670+09:00"
-      },
-      {
-        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
-        "detail": "{\"failures_1h\": 7, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 478}",
-        "detected_at": "2026-12-11T10:59:13.047123+09:00"
       }
     ],
-    "races_remaining_today": 114,
+    "races_remaining_today": 111,
     "nid_ledger_today": {
       "scheduled_total": 156,
-      "scheduled_deadline_passed": 42,
+      "scheduled_deadline_passed": 45,
       "scan_unique_nids": 2,
       "final_unique_nids": 0,
       "result_unique_nids": 0,
@@ -416,7 +416,7 @@
         "kind": "PSI_DRIFT_DETECTED",
         "severity": "CRITICAL",
         "key": "PSI_DRIFT_DETECTED|",
-        "count": 6,
+        "count": 9,
         "last_at": "2026-12-11T11:09:55",
         "fix_hint": "ml_prob 分布の PSI>0.25→モデル入力の分布シフト。校正テーブル再生成 or モデル再学習を検討"
       },
@@ -424,7 +424,7 @@
         "kind": "STRATEGY_CI_FAIL",
         "severity": "CRITICAL",
         "key": "STRATEGY_CI_FAIL|",
-        "count": 6,
+        "count": 9,
         "last_at": "2026-12-11T11:09:55",
         "fix_hint": "grid戦略のOOS CI下限<1.0→論文基準で赤字リスク。strategies.json確認"
       },
@@ -432,7 +432,7 @@
         "kind": "ANOMALY_BET_VOLUME_DROP",
         "severity": "WARN",
         "key": "ANOMALY_BET_VOLUME_DROP|",
-        "count": 7,
+        "count": 10,
         "last_at": "2026-12-11T11:05:54",
         "fix_hint": "本日のbet数が7日baselineから2σ低下。戦略filter/ scan fix/run_cycle停止を疑え"
       },
@@ -440,7 +440,7 @@
         "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
         "severity": "WARN",
         "key": "ANOMALY_SCRAPER_FAILURE_BURST|",
-        "count": 10,
+        "count": 13,
         "last_at": "2026-12-11T10:53:30",
         "fix_hint": "直近1h でscraper 3-retry 全敗多発。boatrace.jp 側timeout / IP ban / DDoS"
       },
@@ -448,7 +448,7 @@
         "kind": "KS_ODDS_DRIFT",
         "severity": "WARN",
         "key": "KS_ODDS_DRIFT|",
-        "count": 10,
+        "count": 13,
         "last_at": "2026-12-11T10:53:30",
         "fix_hint": "オッズ分布の KS 検定 p<0.01→市場構造変化の可能性。settlement_ratio の fallback 値を再検証"
       },
@@ -720,7 +720,7 @@
     "golden_signals": {
       "latency_avg_sec": 504.1,
       "latency_max_sec": 683.2,
-      "traffic_24h": 29,
+      "traffic_24h": 26,
       "error_rate_24h": 0.0,
       "saturation": []
     },
