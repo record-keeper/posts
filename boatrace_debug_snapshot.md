@@ -2,14 +2,14 @@
 
 ## 🔴 現状: RED
 
-**生成**: 2026-12-15T21:30:01.917640+09:00
+**生成**: 2026-12-15T21:40:01.465810+09:00
 
 ### 次に取るべきアクション
-> RED最優先: STRATEGY_CI_FAIL×18 (24h) → ログ/DB確認
+> RED最優先: STRATEGY_CI_FAIL×17 (24h) → ログ/DB確認
 
 ### 検出された問題
-- 🟡 FINAL_MISSING×138 (24h)
-- 🔴 STRATEGY_CI_FAIL×18 (24h)
+- 🟡 FINAL_MISSING×140 (24h)
+- 🔴 STRATEGY_CI_FAIL×17 (24h)
 - 🔴 PSI_DRIFT_DETECTED×15 (24h)
 - 🟡 LARGE_ODDS_DRIFT×2 (24h)
 - 🔴 alert_manager dispatch 失敗確定 1件（手動確認必要）
@@ -22,7 +22,7 @@
 - key: `CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 5 件 (閾値 3)`
 - **FIX**: scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い
 
-### 🔴 STRATEGY_CI_FAIL  ×11  [2026-12-15T21:19:05]
+### 🔴 STRATEGY_CI_FAIL  ×21  [2026-12-15T21:19:05]
 - key: `STRATEGY_CI_FAIL|`
 - **FIX**: grid戦略のOOS CI下限<1.0→論文基準で赤字リスク。strategies.json確認
 
@@ -107,7 +107,7 @@
 - strategies.json md5: `06b22dd935785e7947bf9c0f170b69a3`
 - numpy=2.4.4 lightgbm=4.6.0 scipy=1.17.1
 - **calibration_applied**: True ← predictor.py が校正を呼んでるか
-- DB: 19.81MB / last modified 2026-12-15T21:30:04.731465+09:00
+- DB: 19.81MB / last modified 2026-12-15T21:39:05.465429+09:00
 
 ### データファイル存在確認
 | file | exists | md5 | size |
@@ -150,30 +150,30 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ### 直近 run_cycle ログ (末尾)
 ```
-97 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-15 21:25:03,497 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-15 21:25:03,532 [INFO] predictor: Models loaded OK
-2026-12-15 21:25:03,534 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-15 21:26:03,603 [INFO] run_cycle: === run_cycle 21:26:03 ===
-2026-12-15 21:26:03,603 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-15 21:26:03,603 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-15 21:26:03,634 [INFO] predictor: Models loaded OK
-2026-12-15 21:26:03,636 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-15 21:27:04,113 [INFO] run_cycle: === run_cycle 21:27:04 ===
-2026-12-15 21:27:04,114 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-15 21:27:04,114 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-15 21:27:04,159 [INFO] predictor: Models loaded OK
-2026-12-15 21:27:04,163 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-15 21:28:03,801 [INFO] run_cycle: === run_cycle 21:28:03 ===
-2026-12-15 21:28:03,801 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-15 21:28:03,801 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-15 21:28:03,834 [INFO] predictor: Models loaded OK
-2026-12-15 21:28:03,836 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-15 21:29:03,914 [INFO] run_cycle: === run_cycle 21:29:03 ===
-2026-12-15 21:29:03,914 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-15 21:29:03,914 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-15 21:29:03,945 [INFO] predictor: Models loaded OK
-2026-12-15 21:29:03,947 [INFO] run_cycle: run_cycle done: 0 notifications
+13 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-15 21:35:04,113 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-15 21:35:04,144 [INFO] predictor: Models loaded OK
+2026-12-15 21:35:04,146 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-15 21:36:03,742 [INFO] run_cycle: === run_cycle 21:36:03 ===
+2026-12-15 21:36:03,742 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-15 21:36:03,742 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-15 21:36:03,771 [INFO] predictor: Models loaded OK
+2026-12-15 21:36:03,774 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-15 21:37:04,158 [INFO] run_cycle: === run_cycle 21:37:04 ===
+2026-12-15 21:37:04,158 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-15 21:37:04,158 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-15 21:37:04,188 [INFO] predictor: Models loaded OK
+2026-12-15 21:37:04,190 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-15 21:38:04,028 [INFO] run_cycle: === run_cycle 21:38:04 ===
+2026-12-15 21:38:04,028 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-15 21:38:04,028 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-15 21:38:04,076 [INFO] predictor: Models loaded OK
+2026-12-15 21:38:04,080 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-15 21:39:03,681 [INFO] run_cycle: === run_cycle 21:39:03 ===
+2026-12-15 21:39:03,681 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-15 21:39:03,681 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-15 21:39:03,710 [INFO] predictor: Models loaded OK
+2026-12-15 21:39:03,712 [INFO] run_cycle: run_cycle done: 0 notifications
 
 ```
 
@@ -211,8 +211,8 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ## アラート件数 (24h・種類別)
 ```
   ANOMALY_SCRAPER_FAILURE_BURST: 245
-  FINAL_MISSING: 138
-  STRATEGY_CI_FAIL: 18
+  FINAL_MISSING: 140
+  STRATEGY_CI_FAIL: 17
   PSI_DRIFT_DETECTED: 15
   ANOMALY_BET_VOLUME_SPIKE: 3
   ANOMALY_ML_PROB_SHIFT: 3
@@ -230,16 +230,16 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ## 直近アラート (24h・新しい順)
 ```
+[21:39:03] FINAL_MISSING: {"deadline": "2026-12-15T10:50:00+09:00", "kind": "FINAL_MISSING", "nid": "2026121514061050", "sid": "S01_NAKAANA1"}
+[21:39:03] FINAL_MISSING: {"deadline": "2026-12-15T09:53:00+09:00", "kind": "FINAL_MISSING", "nid": "2026121514040953", "sid": "S00"}
+[21:36:03] FINAL_MISSING: {"deadline": "2026-12-15T10:42:00+09:00", "kind": "FINAL_MISSING", "nid": "2026121516011042", "sid": "S02_TETSUBAN"}
+[21:36:03] FINAL_MISSING: {"deadline": "2026-12-15T17:00:00+09:00", "kind": "FINAL_MISSING", "nid": "2026121515051700", "sid": "S00"}
+[21:36:03] FINAL_MISSING: {"deadline": "2026-12-15T13:54:00+09:00", "kind": "FINAL_MISSING", "nid": "2026121506081354", "sid": "S00"}
+[21:36:03] FINAL_MISSING: {"deadline": "2026-12-15T14:59:00+09:00", "kind": "FINAL_MISSING", "nid": "2026121503101459", "sid": "S02_TETSUBAN"}
 [21:29:03] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 3, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 323}
 [21:28:03] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 3, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 328}
 [21:25:03] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 3, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 330}
 [21:24:04] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 3, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 336}
-[21:23:03] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 4, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 341}
-[21:22:04] STRATEGY_CI_FAIL: {"ci_lo": null, "kind": "STRATEGY_CI_FAIL", "sid": "S02_TETSUBAN"}
-[21:22:04] FINAL_MISSING: {"deadline": "2026-12-15T11:39:00+09:00", "kind": "FINAL_MISSING", "nid": "2026121518071139", "sid": "S00"}
-[21:22:04] FINAL_MISSING: {"deadline": "2026-12-15T15:42:00+09:00", "kind": "FINAL_MISSING", "nid": "2026121512021542", "sid": "S00"}
-[21:20:04] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 4, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 343}
-[21:19:04] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 4, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 344}
 ```
 
 ## 本日残レース: 0件
@@ -338,4 +338,4 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 | 3f | ∞ | ⚠️fallback | 0 | 0.25 |
 
 ---
-_auto-generated by claude_snapshot.py at 2026-12-15T21:30:01.917640+09:00_
+_auto-generated by claude_snapshot.py at 2026-12-15T21:40:01.465810+09:00_
