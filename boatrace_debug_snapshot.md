@@ -2,13 +2,13 @@
 
 ## 🔴 現状: RED
 
-**生成**: 2026-12-16T21:10:01.537318+09:00
+**生成**: 2026-12-16T21:20:01.275799+09:00
 
 ### 次に取るべきアクション
 > RED最優先: PSI_DRIFT_DETECTED×20 (24h) → ログ/DB確認
 
 ### 検出された問題
-- 🟡 FINAL_MISSING×110 (24h)
+- 🟡 FINAL_MISSING×108 (24h)
 - 🔴 PSI_DRIFT_DETECTED×20 (24h)
 - 🔴 STRATEGY_CI_FAIL×17 (24h)
 - 🔴 alert_manager dispatch 失敗確定 1件（手動確認必要）
@@ -17,11 +17,11 @@
 
 ## 🔧 AI デバッグキュー（このClaudeが対処）
 
-### 🔴 PSI_DRIFT_DETECTED  ×36  [2026-12-16T20:31:47]
+### 🔴 PSI_DRIFT_DETECTED  ×46  [2026-12-16T20:31:47]
 - key: `PSI_DRIFT_DETECTED|`
 - **FIX**: ml_prob 分布の PSI>0.25→モデル入力の分布シフト。校正テーブル再生成 or モデル再学習を検討
 
-### 🔴 STRATEGY_CI_FAIL  ×36  [2026-12-16T20:31:47]
+### 🔴 STRATEGY_CI_FAIL  ×46  [2026-12-16T20:31:47]
 - key: `STRATEGY_CI_FAIL|`
 - **FIX**: grid戦略のOOS CI下限<1.0→論文基準で赤字リスク。strategies.json確認
 
@@ -106,7 +106,7 @@
 - strategies.json md5: `06b22dd935785e7947bf9c0f170b69a3`
 - numpy=2.4.4 lightgbm=4.6.0 scipy=1.17.1
 - **calibration_applied**: True ← predictor.py が校正を呼んでるか
-- DB: 19.87MB / last modified 2026-12-16T21:09:03.867640+09:00
+- DB: 19.87MB / last modified 2026-12-16T21:19:04.527411+09:00
 
 ### データファイル存在確認
 | file | exists | md5 | size |
@@ -149,30 +149,30 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ### 直近 run_cycle ログ (末尾)
 ```
-55 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-16 21:05:04,355 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-16 21:05:04,385 [INFO] predictor: Models loaded OK
-2026-12-16 21:05:04,388 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-16 21:06:03,364 [INFO] run_cycle: === run_cycle 21:06:03 ===
-2026-12-16 21:06:03,364 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-16 21:06:03,364 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-16 21:06:03,396 [INFO] predictor: Models loaded OK
-2026-12-16 21:06:03,398 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-16 21:07:03,320 [INFO] run_cycle: === run_cycle 21:07:03 ===
-2026-12-16 21:07:03,321 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-16 21:07:03,321 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-16 21:07:03,353 [INFO] predictor: Models loaded OK
-2026-12-16 21:07:03,356 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-16 21:08:03,722 [INFO] run_cycle: === run_cycle 21:08:03 ===
-2026-12-16 21:08:03,722 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-16 21:08:03,722 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-16 21:08:03,752 [INFO] predictor: Models loaded OK
-2026-12-16 21:08:03,754 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-16 21:09:03,535 [INFO] run_cycle: === run_cycle 21:09:03 ===
-2026-12-16 21:09:03,535 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-16 21:09:03,535 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-16 21:09:03,566 [INFO] predictor: Models loaded OK
-2026-12-16 21:09:03,568 [INFO] run_cycle: run_cycle done: 0 notifications
+35 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-16 21:15:03,735 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-16 21:15:03,766 [INFO] predictor: Models loaded OK
+2026-12-16 21:15:03,768 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-16 21:16:03,920 [INFO] run_cycle: === run_cycle 21:16:03 ===
+2026-12-16 21:16:03,920 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-16 21:16:03,920 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-16 21:16:03,956 [INFO] predictor: Models loaded OK
+2026-12-16 21:16:03,958 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-16 21:17:04,037 [INFO] run_cycle: === run_cycle 21:17:04 ===
+2026-12-16 21:17:04,037 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-16 21:17:04,037 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-16 21:17:04,068 [INFO] predictor: Models loaded OK
+2026-12-16 21:17:04,070 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-16 21:18:03,482 [INFO] run_cycle: === run_cycle 21:18:03 ===
+2026-12-16 21:18:03,482 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-16 21:18:03,482 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-16 21:18:03,513 [INFO] predictor: Models loaded OK
+2026-12-16 21:18:03,516 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-16 21:19:03,485 [INFO] run_cycle: === run_cycle 21:19:03 ===
+2026-12-16 21:19:03,485 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-16 21:19:03,485 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-16 21:19:03,526 [INFO] predictor: Models loaded OK
+2026-12-16 21:19:03,529 [INFO] run_cycle: run_cycle done: 0 notifications
 
 ```
 
@@ -209,8 +209,8 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ## アラート件数 (24h・種類別)
 ```
-  ANOMALY_SCRAPER_FAILURE_BURST: 257
-  FINAL_MISSING: 110
+  ANOMALY_SCRAPER_FAILURE_BURST: 255
+  FINAL_MISSING: 108
   PSI_DRIFT_DETECTED: 20
   STRATEGY_CI_FAIL: 17
   ANOMALY_BET_VOLUME_DROP: 1
@@ -333,4 +333,4 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 | 3f | ∞ | ⚠️fallback | 0 | 0.25 |
 
 ---
-_auto-generated by claude_snapshot.py at 2026-12-16T21:10:01.537318+09:00_
+_auto-generated by claude_snapshot.py at 2026-12-16T21:20:01.275799+09:00_
