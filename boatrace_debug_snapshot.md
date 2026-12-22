@@ -2,14 +2,14 @@
 
 ## 🔴 現状: RED
 
-**生成**: 2026-12-22T15:20:02.127670+09:00
+**生成**: 2026-12-22T15:30:01.959272+09:00
 
 ### 次に取るべきアクション
-> RED最優先: PSI_DRIFT_DETECTED×27 (24h) → ログ/DB確認
+> RED最優先: PSI_DRIFT_DETECTED×28 (24h) → ログ/DB確認
 
 ### 検出された問題
 - 🟡 FINAL_MISSING×87 (24h)
-- 🔴 PSI_DRIFT_DETECTED×27 (24h)
+- 🔴 PSI_DRIFT_DETECTED×28 (24h)
 - 🔴 STRATEGY_CI_FAIL×17 (24h)
 - 🟡 LARGE_ODDS_DRIFT×1 (24h)
 - 🔴 alert_manager dispatch 失敗確定 1件（手動確認必要）
@@ -18,11 +18,11 @@
 
 ## 🔧 AI デバッグキュー（このClaudeが対処）
 
-### 🔴 PSI_DRIFT_DETECTED  ×2  [2026-12-22T15:17:36]
+### 🔴 PSI_DRIFT_DETECTED  ×5  [2026-12-22T15:17:36]
 - key: `PSI_DRIFT_DETECTED|`
 - **FIX**: ml_prob 分布の PSI>0.25→モデル入力の分布シフト。校正テーブル再生成 or モデル再学習を検討
 
-### 🔴 STRATEGY_CI_FAIL  ×2  [2026-12-22T15:17:36]
+### 🔴 STRATEGY_CI_FAIL  ×5  [2026-12-22T15:17:36]
 - key: `STRATEGY_CI_FAIL|`
 - **FIX**: grid戦略のOOS CI下限<1.0→論文基準で赤字リスク。strategies.json確認
 
@@ -30,7 +30,7 @@
 - key: `CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 8 件 (閾値 3)`
 - **FIX**: scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い
 
-### 🟡 ANOMALY_SCRAPER_FAILURE_BURST  ×6  [2026-12-22T14:59:39]
+### 🟡 ANOMALY_SCRAPER_FAILURE_BURST  ×9  [2026-12-22T14:59:39]
 - key: `ANOMALY_SCRAPER_FAILURE_BURST|`
 - **FIX**: 直近1h でscraper 3-retry 全敗多発。boatrace.jp 側timeout / IP ban / DDoS
 
@@ -107,7 +107,7 @@
 - strategies.json md5: `06b22dd935785e7947bf9c0f170b69a3`
 - numpy=2.4.4 lightgbm=4.6.0 scipy=1.17.1
 - **calibration_applied**: True ← predictor.py が校正を呼んでるか
-- DB: 20.21MB / last modified 2026-12-22T15:19:12.008342+09:00
+- DB: 20.21MB / last modified 2026-12-22T15:27:04.858562+09:00
 
 ### データファイル存在確認
 | file | exists | md5 | size |
@@ -150,31 +150,27 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ### 直近 run_cycle ログ (末尾)
 ```
-jcd=02&hd=20261222: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 3s
-2026-12-22 15:17:16,715 [INFO] scraper: odds3f: 20/20 parsed
-2026-12-22 15:17:26,801 [INFO] scraper: odds2t: 30/30 parsed
-2026-12-22 15:17:26,802 [INFO] scraper: odds2f: 15/15 parsed
-2026-12-22 15:17:35,878 [INFO] scraper: odds_win: 6/6 parsed
-2026-12-22 15:17:35,878 [INFO] scraper: fetch_race 02/11: boats=6 odds=191/191
-2026-12-22 15:17:35,881 [INFO] predictor: CALIBRATION_MODE=on
-2026-12-22 15:17:35,882 [INFO] predictor: combos: {'win': 6, '2t': 30, '3t': 120}
-2026-12-22 15:17:35,885 [INFO] run_cycle: fetched 02/11 [scan]: 156 combos
-2026-12-22 15:17:36,006 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-22 15:18:04,681 [INFO] run_cycle: === run_cycle 15:18:04 ===
-2026-12-22 15:18:04,681 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-22 15:18:04,681 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-22 15:18:04,713 [INFO] predictor: Models loaded OK
-2026-12-22 15:18:25,060 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/beforeinfo?rno=11&jcd=06&hd=20261222: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s
-2026-12-22 15:18:44,438 [INFO] scraper: odds3t: 120/120 parsed
-2026-12-22 15:18:53,606 [INFO] scraper: odds3f: 20/20 parsed
-2026-12-22 15:19:02,715 [INFO] scraper: odds2t: 30/30 parsed
-2026-12-22 15:19:02,716 [INFO] scraper: odds2f: 15/15 parsed
-2026-12-22 15:19:11,785 [INFO] scraper: odds_win: 3/6 parsed
-2026-12-22 15:19:11,786 [INFO] scraper: fetch_race 06/11: boats=6 odds=188/191
-2026-12-22 15:19:11,789 [INFO] predictor: CALIBRATION_MODE=on
-2026-12-22 15:19:11,789 [INFO] predictor: combos: {'win': 3, '2t': 30, '3t': 120}
-2026-12-22 15:19:11,793 [INFO] run_cycle: fetched 06/11 [scan]: 153 combos
-2026-12-22 15:19:11,916 [INFO] run_cycle: run_cycle done: 0 notifications
+0, 'A': 200, 'B': 100} default=100
+2026-12-22 15:27:03,651 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-22 15:27:03,682 [INFO] predictor: Models loaded OK
+2026-12-22 15:27:03,784 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-22 15:28:03,760 [INFO] run_cycle: === run_cycle 15:28:03 ===
+2026-12-22 15:28:03,760 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-22 15:28:03,761 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-22 15:28:03,807 [INFO] predictor: Models loaded OK
+2026-12-22 15:28:32,484 [INFO] scraper: odds3t: 120/120 parsed
+2026-12-22 15:28:43,496 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/odds3f?rno=11&jcd=06&hd=20261222: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s
+2026-12-22 15:28:52,652 [INFO] scraper: odds3f: 20/20 parsed
+2026-12-22 15:29:03,664 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/odds2tf?rno=11&jcd=06&hd=20261222: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s
+2026-12-22 15:29:12,845 [INFO] scraper: odds2t: 30/30 parsed
+2026-12-22 15:29:12,846 [INFO] scraper: odds2f: 15/15 parsed
+2026-12-22 15:29:23,027 [INFO] scraper: odds_win: 6/6 parsed
+2026-12-22 15:29:23,027 [INFO] scraper: fetch_race 06/11: boats=6 odds=191/191
+2026-12-22 15:29:23,030 [INFO] predictor: CALIBRATION_MODE=on
+2026-12-22 15:29:23,030 [INFO] predictor: combos: {'win': 6, '2t': 30, '3t': 120}
+2026-12-22 15:29:23,034 [INFO] run_cycle: fetched 06/11 [final]: 156 combos
+2026-12-22 15:29:34,147 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/racelist?rno=11&jcd=09&hd=20261222: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s
+2026-12-22 15:30:03,568 [INFO] scraper: odds3t: 120/120 parsed
 
 ```
 
@@ -211,9 +207,9 @@ jcd=02&hd=20261222: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read 
 
 ## アラート件数 (24h・種類別)
 ```
-  ANOMALY_SCRAPER_FAILURE_BURST: 307
+  ANOMALY_SCRAPER_FAILURE_BURST: 308
   FINAL_MISSING: 87
-  PSI_DRIFT_DETECTED: 27
+  PSI_DRIFT_DETECTED: 28
   STRATEGY_CI_FAIL: 17
   ANOMALY_SCAN_FINAL_RATIO: 9
   ANOMALY_BET_VOLUME_DROP: 1
@@ -229,22 +225,22 @@ jcd=02&hd=20261222: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read 
 
 ## 直近アラート (24h・新しい順)
 ```
+[15:27:03] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 8, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 510}
+[15:26:45] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 8, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 506}
+[15:21:13] PSI_DRIFT_DETECTED: {"bt": "win", "kind": "PSI_DRIFT_DETECTED", "n_baseline": 129, "n_recent": 32, "psi": 1.651}
+[15:21:13] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 8, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 512}
 [15:19:11] FINAL_MISSING: {"deadline": "2026-12-22T13:45:00+09:00", "kind": "FINAL_MISSING", "nid": "2026122211081345", "sid": "S00"}
 [15:19:11] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 9, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 514}
 [15:17:36] STRATEGY_CI_FAIL: {"ci_lo": null, "kind": "STRATEGY_CI_FAIL", "sid": "S02_TETSUBAN"}
 [15:17:36] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 9, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 517}
 [15:11:37] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 9, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 511}
 [15:06:23] FINAL_MISSING: {"deadline": "2026-12-22T10:32:00+09:00", "kind": "FINAL_MISSING", "nid": "2026122206011032", "sid": "S01_NAKAANA1"}
-[15:06:23] FINAL_MISSING: {"deadline": "2026-12-22T10:32:00+09:00", "kind": "FINAL_MISSING", "nid": "2026122206011032", "sid": "S00"}
-[15:06:23] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 8, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 511}
-[15:02:40] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 8, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 509}
-[14:59:38] ANOMALY_SCRAPER_FAILURE_BURST: {"failures_1h": 8, "kind": "ANOMALY_SCRAPER_FAILURE_BURST", "log_lines_1h": 513}
 ```
 
-## 本日残レース: 56件
+## 本日残レース: 54件
 
 ## 本日nidレジャー（ID単位完遂突合せ）
-- race_schedule: 144件 登録 / 88件 締切済
+- race_schedule: 144件 登録 / 90件 締切済
 - 通知発射: scan=11 nid / final=7 nid / result=3 nid
 - predictions: 3 / うち結果DB記録済: 3
 - ✅ 結果DBあるが通知未発射: 0件 `tools/backfill_result_notifications.py` で救済可
@@ -337,4 +333,4 @@ jcd=02&hd=20261222: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read 
 | 3f | ∞ | ⚠️fallback | 0 | 0.25 |
 
 ---
-_auto-generated by claude_snapshot.py at 2026-12-22T15:20:02.127670+09:00_
+_auto-generated by claude_snapshot.py at 2026-12-22T15:30:01.959272+09:00_
