@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T07:30:01.636802+09:00",
+  "generated_at": "2026-12-24T07:40:01.966862+09:00",
   "sections": {
     "environment": {
       "git_sha": "<error: Command '['git', '-C', '/opt/boa",
@@ -655,14 +655,6 @@
         "count": 1,
         "last_at": "2026-12-23T13:04:31",
         "fix_hint": "scan→final成立率が7日baselineから2σ逸脱。scan/final window設定・odds取得タイミング"
-      },
-      {
-        "kind": "CODE_AUDIT_SNAPSHOT_STALE_UNDETECTED",
-        "severity": "CRITICAL",
-        "key": "CODE_AUDIT_SNAPSHOT_STALE_UNDETECTED|snapshot 40分古い",
-        "count": 1,
-        "last_at": "2026-12-23T07:30:04",
-        "fix_hint": "snapshot 15分超古い。sync_snapshot_to_github.sh 確認"
       }
     ],
     "golden_signals": {
