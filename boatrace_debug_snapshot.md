@@ -2,13 +2,13 @@
 
 ## 🔴 現状: RED
 
-**生成**: 2026-12-25T21:40:01.653471+09:00
+**生成**: 2026-12-25T21:50:01.645295+09:00
 
 ### 次に取るべきアクション
 > RED最優先: PSI_DRIFT_DETECTED×28 (24h) → ログ/DB確認
 
 ### 検出された問題
-- 🟡 FINAL_MISSING×152 (24h)
+- 🟡 FINAL_MISSING×151 (24h)
 - 🔴 PSI_DRIFT_DETECTED×28 (24h)
 - 🔴 STRATEGY_CI_FAIL×17 (24h)
 - 🔴 alert_manager dispatch 失敗確定 1件（手動確認必要）
@@ -17,15 +17,15 @@
 
 ## 🔧 AI デバッグキュー（このClaudeが対処）
 
-### 🟡 ANOMALY_SCAN_FINAL_RATIO  ×3  [2026-12-25T21:37:03]
+### 🟡 ANOMALY_SCAN_FINAL_RATIO  ×13  [2026-12-25T21:37:03]
 - key: `ANOMALY_SCAN_FINAL_RATIO|`
 - **FIX**: scan→final成立率が7日baselineから2σ逸脱。scan/final window設定・odds取得タイミング
 
-### 🔴 PSI_DRIFT_DETECTED  ×9  [2026-12-25T21:31:03]
+### 🔴 PSI_DRIFT_DETECTED  ×19  [2026-12-25T21:31:03]
 - key: `PSI_DRIFT_DETECTED|`
 - **FIX**: ml_prob 分布の PSI>0.25→モデル入力の分布シフト。校正テーブル再生成 or モデル再学習を検討
 
-### 🔴 STRATEGY_CI_FAIL  ×9  [2026-12-25T21:31:03]
+### 🔴 STRATEGY_CI_FAIL  ×19  [2026-12-25T21:31:03]
 - key: `STRATEGY_CI_FAIL|`
 - **FIX**: grid戦略のOOS CI下限<1.0→論文基準で赤字リスク。strategies.json確認
 
@@ -106,7 +106,7 @@
 - strategies.json md5: `06b22dd935785e7947bf9c0f170b69a3`
 - numpy=2.4.4 lightgbm=4.6.0 scipy=1.17.1
 - **calibration_applied**: True ← predictor.py が校正を呼んでるか
-- DB: 20.4MB / last modified 2026-12-25T21:39:04.116929+09:00
+- DB: 20.4MB / last modified 2026-12-25T21:49:04.140481+09:00
 
 ### データファイル存在確認
 | file | exists | md5 | size |
@@ -149,30 +149,30 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ### 直近 run_cycle ログ (末尾)
 ```
-58 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-25 21:35:03,658 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-25 21:35:03,686 [INFO] predictor: Models loaded OK
-2026-12-25 21:35:03,688 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-25 21:36:04,370 [INFO] run_cycle: === run_cycle 21:36:04 ===
-2026-12-25 21:36:04,371 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-25 21:36:04,371 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-25 21:36:04,398 [INFO] predictor: Models loaded OK
-2026-12-25 21:36:04,400 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-25 21:37:03,481 [INFO] run_cycle: === run_cycle 21:37:03 ===
-2026-12-25 21:37:03,481 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-25 21:37:03,481 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-25 21:37:03,510 [INFO] predictor: Models loaded OK
-2026-12-25 21:37:03,512 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-25 21:38:03,036 [INFO] run_cycle: === run_cycle 21:38:03 ===
-2026-12-25 21:38:03,036 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-25 21:38:03,037 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-25 21:38:03,063 [INFO] predictor: Models loaded OK
-2026-12-25 21:38:03,065 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-25 21:39:03,910 [INFO] run_cycle: === run_cycle 21:39:03 ===
-2026-12-25 21:39:03,910 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-25 21:39:03,910 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-25 21:39:03,941 [INFO] predictor: Models loaded OK
-2026-12-25 21:39:03,943 [INFO] run_cycle: run_cycle done: 0 notifications
+60 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-25 21:45:03,460 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-25 21:45:03,496 [INFO] predictor: Models loaded OK
+2026-12-25 21:45:03,498 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-25 21:46:03,257 [INFO] run_cycle: === run_cycle 21:46:03 ===
+2026-12-25 21:46:03,258 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-25 21:46:03,258 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-25 21:46:03,301 [INFO] predictor: Models loaded OK
+2026-12-25 21:46:03,303 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-25 21:47:03,846 [INFO] run_cycle: === run_cycle 21:47:03 ===
+2026-12-25 21:47:03,846 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-25 21:47:03,846 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-25 21:47:03,872 [INFO] predictor: Models loaded OK
+2026-12-25 21:47:03,874 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-25 21:48:03,429 [INFO] run_cycle: === run_cycle 21:48:03 ===
+2026-12-25 21:48:03,430 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-25 21:48:03,430 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-25 21:48:03,457 [INFO] predictor: Models loaded OK
+2026-12-25 21:48:03,459 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-25 21:49:03,882 [INFO] run_cycle: === run_cycle 21:49:03 ===
+2026-12-25 21:49:03,882 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-25 21:49:03,882 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-25 21:49:03,909 [INFO] predictor: Models loaded OK
+2026-12-25 21:49:03,911 [INFO] run_cycle: run_cycle done: 0 notifications
 
 ```
 
@@ -210,7 +210,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ## アラート件数 (24h・種類別)
 ```
   ANOMALY_SCRAPER_FAILURE_BURST: 281
-  FINAL_MISSING: 152
+  FINAL_MISSING: 151
   PSI_DRIFT_DETECTED: 28
   ANOMALY_SCAN_FINAL_RATIO: 20
   STRATEGY_CI_FAIL: 17
@@ -331,4 +331,4 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 | 3f | ∞ | ⚠️fallback | 0 | 0.25 |
 
 ---
-_auto-generated by claude_snapshot.py at 2026-12-25T21:40:01.653471+09:00_
+_auto-generated by claude_snapshot.py at 2026-12-25T21:50:01.645295+09:00_
