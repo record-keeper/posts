@@ -2,7 +2,7 @@
 
 ## 🔴 現状: RED
 
-**生成**: 2026-12-26T09:20:01.403169+09:00
+**生成**: 2026-12-26T09:30:01.818840+09:00
 
 ### 次に取るべきアクション
 > RED最優先: PSI_DRIFT_DETECTED×29 (24h) → ログ/DB確認
@@ -17,11 +17,11 @@
 
 ## 🔧 AI デバッグキュー（このClaudeが対処）
 
-### 🔴 PSI_DRIFT_DETECTED  ×15  [2026-12-26T09:03:34]
+### 🔴 PSI_DRIFT_DETECTED  ×24  [2026-12-26T09:03:34]
 - key: `PSI_DRIFT_DETECTED|`
 - **FIX**: ml_prob 分布の PSI>0.25→モデル入力の分布シフト。校正テーブル再生成 or モデル再学習を検討
 
-### 🔴 STRATEGY_CI_FAIL  ×15  [2026-12-26T09:03:34]
+### 🔴 STRATEGY_CI_FAIL  ×24  [2026-12-26T09:03:34]
 - key: `STRATEGY_CI_FAIL|`
 - **FIX**: grid戦略のOOS CI下限<1.0→論文基準で赤字リスク。strategies.json確認
 
@@ -106,7 +106,7 @@
 - strategies.json md5: `06b22dd935785e7947bf9c0f170b69a3`
 - numpy=2.4.4 lightgbm=4.6.0 scipy=1.17.1
 - **calibration_applied**: True ← predictor.py が校正を呼んでるか
-- DB: 20.41MB / last modified 2026-12-26T09:18:04.478590+09:00
+- DB: 20.41MB / last modified 2026-12-26T09:29:23.052518+09:00
 
 ### データファイル存在確認
 | file | exists | md5 | size |
@@ -149,30 +149,25 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ### 直近 run_cycle ログ (末尾)
 ```
- scraper: odds2f: 13/15 parsed
-2026-12-26 09:16:11,568 [INFO] scraper: odds_win: 6/6 parsed
-2026-12-26 09:16:11,568 [INFO] scraper: fetch_race 18/3: boats=6 odds=188/191
-2026-12-26 09:16:11,571 [INFO] predictor: CALIBRATION_MODE=on
-2026-12-26 09:16:11,571 [INFO] predictor: combos: {'win': 6, '2t': 29, '3t': 120}
-2026-12-26 09:16:11,575 [INFO] run_cycle: fetched 18/3 [scan]: 155 combos
-2026-12-26 09:16:11,669 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-26 09:17:03,557 [INFO] run_cycle: === run_cycle 09:17:03 ===
-2026-12-26 09:17:03,557 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-26 09:17:03,557 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-26 09:17:03,584 [INFO] predictor: Models loaded OK
-2026-12-26 09:17:03,679 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-26 09:18:03,819 [INFO] run_cycle: === run_cycle 09:18:03 ===
-2026-12-26 09:18:03,819 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-26 09:18:03,819 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-26 09:18:03,862 [INFO] predictor: Models loaded OK
-2026-12-26 09:18:03,956 [INFO] run_cycle: run_cycle done: 0 notifications
-2026-12-26 09:19:03,744 [INFO] run_cycle: === run_cycle 09:19:03 ===
-2026-12-26 09:19:03,744 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
-2026-12-26 09:19:03,744 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
-2026-12-26 09:19:03,772 [INFO] predictor: Models loaded OK
-2026-12-26 09:19:35,069 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/odds3t?rno=3&jcd=18&hd=20261226: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s
-2026-12-26 09:19:45,293 [INFO] scraper: odds3t: 120/120 parsed
-2026-12-26 09:19:55,385 [INFO] scraper: odds3f: 20/20 parsed
+run_cycle done: 0 notifications
+2026-12-26 09:28:03,630 [INFO] run_cycle: === run_cycle 09:28:03 ===
+2026-12-26 09:28:03,630 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-26 09:28:03,630 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-26 09:28:03,660 [INFO] predictor: Models loaded OK
+2026-12-26 09:28:14,693 [WARNING] scraper: fetch error (1/3): https://www.boatrace.jp/owpc/pc/race/racelist?rno=3&jcd=10&hd=20261226: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 1s
+2026-12-26 09:28:25,730 [WARNING] scraper: fetch error (2/3): https://www.boatrace.jp/owpc/pc/race/racelist?rno=3&jcd=10&hd=20261226: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 3s
+2026-12-26 09:28:38,806 [WARNING] scraper: fetch error (3/3): https://www.boatrace.jp/owpc/pc/race/racelist?rno=3&jcd=10&hd=20261226: HTTPSConnectionPool(host='www.boatrace.jp', port=443): Read timed out. (read timeout=10), retry in 9s
+2026-12-26 09:28:38,806 [ERROR] scraper: fetch failed after 3 retries: https://www.boatrace.jp/owpc/pc/race/racelist?rno=3&jcd=10&hd=20261226
+2026-12-26 09:28:38,806 [ERROR] scraper: racelist fetch failed: jcd=10 rno=3
+2026-12-26 09:28:38,806 [WARNING] run_cycle: fetch None: 10/3
+2026-12-26 09:28:38,806 [INFO] run_cycle: run_cycle done: 0 notifications
+2026-12-26 09:29:03,563 [INFO] run_cycle: === run_cycle 09:29:03 ===
+2026-12-26 09:29:03,563 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100
+2026-12-26 09:29:03,564 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000
+2026-12-26 09:29:03,591 [INFO] predictor: Models loaded OK
+2026-12-26 09:29:22,951 [WARNING] scraper: beforeinfo parse failed: jcd=10 rno=3
+2026-12-26 09:29:22,952 [WARNING] run_cycle: fetch None: 10/3
+2026-12-26 09:29:22,952 [INFO] run_cycle: run_cycle done: 0 notifications
 
 ```
 
@@ -209,7 +204,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ## アラート件数 (24h・種類別)
 ```
-  ANOMALY_SCRAPER_FAILURE_BURST: 228
+  ANOMALY_SCRAPER_FAILURE_BURST: 221
   FINAL_MISSING: 159
   PSI_DRIFT_DETECTED: 29
   ANOMALY_SCAN_FINAL_RATIO: 22
@@ -237,10 +232,10 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 [23:34:03] FINAL_MISSING: {"deadline": "2026-12-25T14:59:00+09:00", "kind": "FINAL_MISSING", "nid": "2026122503101459", "sid": "S02_TETSUBAN"}
 ```
 
-## 本日残レース: 140件
+## 本日残レース: 139件
 
 ## 本日nidレジャー（ID単位完遂突合せ）
-- race_schedule: 144件 登録 / 4件 締切済
+- race_schedule: 144件 登録 / 5件 締切済
 - 通知発射: scan=0 nid / final=0 nid / result=0 nid
 - predictions: 0 / うち結果DB記録済: 0
 - ✅ 結果DBあるが通知未発射: 0件 `tools/backfill_result_notifications.py` で救済可
@@ -330,4 +325,4 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 | 3f | ∞ | ⚠️fallback | 0 | 0.25 |
 
 ---
-_auto-generated by claude_snapshot.py at 2026-12-26T09:20:01.403169+09:00_
+_auto-generated by claude_snapshot.py at 2026-12-26T09:30:01.818840+09:00_
