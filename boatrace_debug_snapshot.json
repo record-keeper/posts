@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:00:02.501788+09:00",
+  "generated_at": "2026-12-30T06:10:01.555768+09:00",
   "sections": {
     "environment": {
       "git_sha": "<error: Command '['git', '-C', '/opt/boa",
@@ -32,8 +32,8 @@
       "version_pandas": "3.0.2",
       "calibration_applied": true,
       "crontab": "# boatrace_v2 - managed by めう/Claude\nSHELL=/bin/bash\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n\n# 1分毎: 統合サイクル (run_cycle.py, flock で並行実行防止)\n* 8-23 * * * cd /opt/boatrace_v2 && flock -n /var/lock/run_cycle.lock /opt/boatrace/venv/bin/python3 run_cycle.py >> logs/run_cycle.log 2>&1\n\n# 10分毎: pending alert flush\n*/10 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 dispatch_pending.py >> logs/dispatch.log 2>&1\n\n# 10分毎: snapshot 生成 + GitHub 同期 (Claude 次セッション用)\n*/10 * * * * cd /opt/boatrace_v2 && bash sync_snapshot_to_github.sh >> logs/sync_snapshot.log 2>&1\n\n# 5分毎: 結果取得\n*/5 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 record_results.py >> logs/results.log 2>&1\n\n# 30分毎: health check\n*/30 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 health.py >> logs/health.log 2>&1\n\n# 6時: 日次総合検査\n0 6 * * *  cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 verify_all.py >> logs/verify_all.log 2>&1\n\n# 0時: 日次集計\n5 0 * * *  cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 daily_summary.py >> logs/daily.log 2>&1\n0 3 * * * find /opt -maxdepth 1 -name \"boatrace_v2.bak_*\" -mtime +7 -exec rm -rf {} \\; # backup cleanup\n\n# 30分毎: コード/DB anti-pattern 検査→alert 流入（HOOK level 自動検出）\n*/30 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 tools/audit_and_emit_alerts.py >> logs/audit.log 2>&1",
-      "db_size_mb": 20.6,
-      "db_mtime": "2026-12-30T06:00:04.577340+09:00",
+      "db_size_mb": 20.61,
+      "db_mtime": "2026-12-30T06:00:11.306427+09:00",
       "run_cycle_log_mtime": "2026-12-29T23:59:03.550351+09:00",
       "log_tail": "2026-12-29 23:52:03,461 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-29 23:53:03,753 [INFO] run_cycle: === run_cycle 23:53:03 ===\n2026-12-29 23:53:03,753 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-29 23:53:03,753 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-29 23:53:03,780 [INFO] predictor: Models loaded OK\n2026-12-29 23:53:03,783 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-29 23:54:03,398 [INFO] run_cycle: === run_cycle 23:54:03 ===\n2026-12-29 23:54:03,399 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-29 23:54:03,399 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-29 23:54:03,425 [INFO] predictor: Models loaded OK\n2026-12-29 23:54:03,428 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-29 23:55:04,014 [INFO] run_cycle: === run_cycle 23:55:04 ===\n2026-12-29 23:55:04,014 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-29 23:55:04,014 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-29 23:55:04,047 [INFO] predictor: Models loaded OK\n2026-12-29 23:55:04,050 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-29 23:56:03,372 [INFO] run_cycle: === run_cycle 23:56:03 ===\n2026-12-29 23:56:03,372 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-29 23:56:03,372 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-29 23:56:03,399 [INFO] predictor: Models loaded OK\n2026-12-29 23:56:03,401 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-29 23:57:03,821 [INFO] run_cycle: === run_cycle 23:57:03 ===\n2026-12-29 23:57:03,821 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-29 23:57:03,821 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-29 23:57:03,847 [INFO] predictor: Models loaded OK\n2026-12-29 23:57:03,850 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-29 23:58:03,474 [INFO] run_cycle: === run_cycle 23:58:03 ===\n2026-12-29 23:58:03,474 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-29 23:58:03,474 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-29 23:58:03,501 [INFO] predictor: Models loaded OK\n2026-12-29 23:58:03,504 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-29 23:59:03,521 [INFO] run_cycle: === run_cycle 23:59:03 ===\n2026-12-29 23:59:03,521 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-29 23:59:03,522 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-29 23:59:03,549 [INFO] predictor: Models loaded OK\n2026-12-29 23:59:03,551 [INFO] run_cycle: run_cycle done: 0 notifications\n"
     },
@@ -130,12 +130,12 @@
         "c": 28
       },
       {
-        "kind": "CIRCUIT_BREAKER_NO_ACTION",
+        "kind": "STRATEGY_CI_FAIL",
         "c": 17
       },
       {
-        "kind": "STRATEGY_CI_FAIL",
-        "c": 17
+        "kind": "CIRCUIT_BREAKER_NO_ACTION",
+        "c": 16
       },
       {
         "kind": "FINAL_MISSING",
@@ -182,6 +182,16 @@
     ],
     "recent_alerts": [
       {
+        "kind": "STRATEGY_CI_FAIL",
+        "detail": "{\"ci_lo\": null, \"kind\": \"STRATEGY_CI_FAIL\", \"sid\": \"S02_TETSUBAN\"}",
+        "detected_at": "2026-12-30T06:00:06.247831+09:00"
+      },
+      {
+        "kind": "PSI_DRIFT_DETECTED",
+        "detail": "{\"bt\": \"win\", \"kind\": \"PSI_DRIFT_DETECTED\", \"n_baseline\": 109, \"n_recent\": 33, \"psi\": 1.066}",
+        "detected_at": "2026-12-30T06:00:06.141790+09:00"
+      },
+      {
         "kind": "PSI_DRIFT_DETECTED",
         "detail": "{\"bt\": \"win\", \"kind\": \"PSI_DRIFT_DETECTED\", \"n_baseline\": 109, \"n_recent\": 33, \"psi\": 1.066}",
         "detected_at": "2026-12-29T23:57:03.908880+09:00"
@@ -220,16 +230,6 @@
         "kind": "STRATEGY_CI_FAIL",
         "detail": "{\"ci_lo\": null, \"kind\": \"STRATEGY_CI_FAIL\", \"sid\": \"S02_TETSUBAN\"}",
         "detected_at": "2026-12-29T22:32:03.495641+09:00"
-      },
-      {
-        "kind": "CIRCUIT_BREAKER_NO_ACTION",
-        "detail": "{\"kind\": \"CIRCUIT_BREAKER_NO_ACTION\", \"sid\": \"S01_NAKAANA1\"}",
-        "detected_at": "2026-12-29T22:32:03.466560+09:00"
-      },
-      {
-        "kind": "FINAL_MISSING",
-        "detail": "{\"deadline\": \"2026-12-29T19:42:00+09:00\", \"kind\": \"FINAL_MISSING\", \"nid\": \"2026122924101942\", \"sid\": \"S00\"}",
-        "detected_at": "2026-12-29T22:15:04.184136+09:00"
       }
     ],
     "races_remaining_today": 0,
@@ -401,6 +401,166 @@
     ],
     "ai_debug_queue": [
       {
+        "kind": "INSUFFICIENT_SAMPLE",
+        "severity": "INFO",
+        "key": "INSUFFICIENT_SAMPLE|S01_NAKAANA1: n=65<300 — v17 要件未達、ROI判定保留",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "N<300→運用継続でサンプル蓄積、数週間は判定保留"
+      },
+      {
+        "kind": "INSUFFICIENT_SAMPLE",
+        "severity": "INFO",
+        "key": "INSUFFICIENT_SAMPLE|S02_TETSUBAN: n=39<300 — v17 要件未達、ROI判定保留",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "N<300→運用継続でサンプル蓄積、数週間は判定保留"
+      },
+      {
+        "kind": "INSUFFICIENT_SAMPLE",
+        "severity": "INFO",
+        "key": "INSUFFICIENT_SAMPLE|S00: n=38<300 — v17 要件未達、ROI判定保留",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "N<300→運用継続でサンプル蓄積、数週間は判定保留"
+      },
+      {
+        "kind": "DRIFT_BUCKET",
+        "severity": "INFO",
+        "key": "DRIFT_BUCKET|drift -10%〜+10%: n=25 hit%=20.0% ROI=0.31 (コスト 5,500/回収 1,720)",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "ドリフト帯別 ROI 分析の情報。対策検討の材料"
+      },
+      {
+        "kind": "ROI_STAT",
+        "severity": "INFO",
+        "key": "ROI_STAT|S00: n=38 hit%=21.1% hit_CI[Bonf]=[8.2,44.3]% ROI=0.54 ROI_boot95=[0.22,0.98]",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "統計サマリ情報。判定ではなく参照用"
+      },
+      {
+        "kind": "ROI_STAT",
+        "severity": "INFO",
+        "key": "ROI_STAT|S01_NAKAANA1: n=65 hit%=21.5% hit_CI[Bonf]=[10.5,39.0]% ROI=0.43 ROI_boot95=[0.2",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "統計サマリ情報。判定ではなく参照用"
+      },
+      {
+        "kind": "ROI_STAT",
+        "severity": "INFO",
+        "key": "ROI_STAT|S02_TETSUBAN: n=39 hit%=71.8% hit_CI[Bonf]=[48.7,87.2]% ROI=1.12 ROI_boot95=[0.8",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "統計サマリ情報。判定ではなく参照用"
+      },
+      {
+        "kind": "ORPHAN_SCAN",
+        "severity": "WARN",
+        "key": "ORPHAN_SCAN|302 件の scan に final/retreat 追従無し",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "scan 後 final も retreat も無い→当該レースの final 窓が短すぎ/fetch 失敗"
+      },
+      {
+        "kind": "CALIBRATION_LIVE",
+        "severity": "INFO",
+        "key": "CALIBRATION_LIVE|bt=win: n=142 pred=0.4945 actual=0.3521 error=+0.1424 (+29%) brier=0.2320 [OVERC",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
+      },
+      {
+        "kind": "CALIBRATION_LIVE",
+        "severity": "INFO",
+        "key": "CALIBRATION_LIVE|S00(win): n=38 pred=0.4322 hit=0.2105 cal_err=+0.2217 brier=0.2191 BSS=-0.32 ROI",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
+      },
+      {
+        "kind": "CALIBRATION_LIVE",
+        "severity": "INFO",
+        "key": "CALIBRATION_LIVE|S01_NAKAANA1(win): n=65 pred=0.4971 hit=0.2154 cal_err=+0.2817 brier=0.2379 BSS=",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
+      },
+      {
+        "kind": "CALIBRATION_LIVE",
+        "severity": "INFO",
+        "key": "CALIBRATION_LIVE|S02_TETSUBAN(win): n=39 pred=0.5510 hit=0.7179 cal_err=-0.1669 brier=0.2347 BSS=",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
+      },
+      {
+        "kind": "CALIBRATION_LIVE",
+        "severity": "INFO",
+        "key": "CALIBRATION_LIVE|decile 0.30-0.40: n=5 pred=0.3177 actual=0.0000 gap=+0.3177",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
+      },
+      {
+        "kind": "CALIBRATION_LIVE",
+        "severity": "INFO",
+        "key": "CALIBRATION_LIVE|decile 0.40-0.50: n=33 pred=0.4377 actual=0.1818 gap=+0.2559",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
+      },
+      {
+        "kind": "CALIBRATION_LIVE",
+        "severity": "INFO",
+        "key": "CALIBRATION_LIVE|decile 0.50+: n=96 pred=0.5518 actual=0.4479 gap=+0.1038",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:07",
+        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
+      },
+      {
+        "kind": "PAYOUT_RATIO_WEIRD",
+        "severity": "WARN",
+        "key": "PAYOUT_RATIO_WEIRD|pid=3634 bet=200 odds=3.5 payout=200 ratio=0.29",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:06",
+        "fix_hint": "同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視"
+      },
+      {
+        "kind": "PAYOUT_RATIO_WEIRD",
+        "severity": "WARN",
+        "key": "PAYOUT_RATIO_WEIRD|pid=3641 bet=200 odds=2.6 payout=660 ratio=1.27",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:06",
+        "fix_hint": "同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視"
+      },
+      {
+        "kind": "PAYOUT_RATIO_WEIRD",
+        "severity": "WARN",
+        "key": "PAYOUT_RATIO_WEIRD|pid=3647 bet=300 odds=4.0 payout=330 ratio=0.28",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:06",
+        "fix_hint": "同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視"
+      },
+      {
+        "kind": "PAYOUT_RATIO_WEIRD",
+        "severity": "WARN",
+        "key": "PAYOUT_RATIO_WEIRD|pid=3706 bet=300 odds=18.3 payout=360 ratio=0.07",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:06",
+        "fix_hint": "同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視"
+      },
+      {
+        "kind": "PAYOUT_RATIO_WEIRD",
+        "severity": "WARN",
+        "key": "PAYOUT_RATIO_WEIRD|pid=3716 bet=200 odds=2.1 payout=520 ratio=1.24",
+        "count": 1,
+        "last_at": "2026-12-30T06:00:06",
+        "fix_hint": "同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視"
+      },
+      {
         "kind": "CIRCUIT_BREAKER_NO_ACTION",
         "severity": "CRITICAL",
         "key": "CIRCUIT_BREAKER_NO_ACTION|",
@@ -519,166 +679,6 @@
         "count": 1,
         "last_at": "2026-12-29T15:30:03",
         "fix_hint": "scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い"
-      },
-      {
-        "kind": "INSUFFICIENT_SAMPLE",
-        "severity": "INFO",
-        "key": "INSUFFICIENT_SAMPLE|S02_TETSUBAN: n=40<300 — v17 要件未達、ROI判定保留",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "N<300→運用継続でサンプル蓄積、数週間は判定保留"
-      },
-      {
-        "kind": "INSUFFICIENT_SAMPLE",
-        "severity": "INFO",
-        "key": "INSUFFICIENT_SAMPLE|S00: n=38<300 — v17 要件未達、ROI判定保留",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "N<300→運用継続でサンプル蓄積、数週間は判定保留"
-      },
-      {
-        "kind": "CALIBRATION_LIVE",
-        "severity": "INFO",
-        "key": "CALIBRATION_LIVE|decile 0.30-0.40: n=7 pred=0.3177 actual=0.0000 gap=+0.3177",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
-      },
-      {
-        "kind": "ROI_STAT",
-        "severity": "INFO",
-        "key": "ROI_STAT|S00: n=38 hit%=21.1% hit_CI[Bonf]=[8.2,44.3]% ROI=0.54 ROI_boot95=[0.21,0.95]",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "統計サマリ情報。判定ではなく参照用"
-      },
-      {
-        "kind": "ROI_STAT",
-        "severity": "INFO",
-        "key": "ROI_STAT|S01_NAKAANA1: n=66 hit%=21.2% hit_CI[Bonf]=[10.4,38.5]% ROI=0.42 ROI_boot95=[0.2",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "統計サマリ情報。判定ではなく参照用"
-      },
-      {
-        "kind": "INSUFFICIENT_SAMPLE",
-        "severity": "INFO",
-        "key": "INSUFFICIENT_SAMPLE|S01_NAKAANA1: n=66<300 — v17 要件未達、ROI判定保留",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "N<300→運用継続でサンプル蓄積、数週間は判定保留"
-      },
-      {
-        "kind": "ROI_STAT",
-        "severity": "INFO",
-        "key": "ROI_STAT|S02_TETSUBAN: n=40 hit%=70.0% hit_CI[Bonf]=[47.2,85.9]% ROI=1.09 ROI_boot95=[0.8",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "統計サマリ情報。判定ではなく参照用"
-      },
-      {
-        "kind": "ORPHAN_SCAN",
-        "severity": "WARN",
-        "key": "ORPHAN_SCAN|314 件の scan に final/retreat 追従無し",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "scan 後 final も retreat も無い→当該レースの final 窓が短すぎ/fetch 失敗"
-      },
-      {
-        "kind": "DRIFT_BUCKET",
-        "severity": "INFO",
-        "key": "DRIFT_BUCKET|drift -10%〜+10%: n=25 hit%=20.0% ROI=0.31 (コスト 5,500/回収 1,720)",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "ドリフト帯別 ROI 分析の情報。対策検討の材料"
-      },
-      {
-        "kind": "CALIBRATION_LIVE",
-        "severity": "INFO",
-        "key": "CALIBRATION_LIVE|bt=win: n=144 pred=0.4937 actual=0.3472 error=+0.1465 (+30%) brier=0.2318 [OVERC",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
-      },
-      {
-        "kind": "CALIBRATION_LIVE",
-        "severity": "INFO",
-        "key": "CALIBRATION_LIVE|S00(win): n=38 pred=0.4348 hit=0.2105 cal_err=+0.2243 brier=0.2216 BSS=-0.33 ROI",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
-      },
-      {
-        "kind": "CALIBRATION_LIVE",
-        "severity": "INFO",
-        "key": "CALIBRATION_LIVE|S01_NAKAANA1(win): n=66 pred=0.4925 hit=0.2121 cal_err=+0.2804 brier=0.2346 BSS=",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
-      },
-      {
-        "kind": "CALIBRATION_LIVE",
-        "severity": "INFO",
-        "key": "CALIBRATION_LIVE|S02_TETSUBAN(win): n=40 pred=0.5516 hit=0.7000 cal_err=-0.1484 brier=0.2369 BSS=",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
-      },
-      {
-        "kind": "CALIBRATION_LIVE",
-        "severity": "INFO",
-        "key": "CALIBRATION_LIVE|decile 0.40-0.50: n=30 pred=0.4345 actual=0.2000 gap=+0.2345",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
-      },
-      {
-        "kind": "CALIBRATION_LIVE",
-        "severity": "INFO",
-        "key": "CALIBRATION_LIVE|decile 0.50+: n=99 pred=0.5516 actual=0.4343 gap=+0.1173",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:10",
-        "fix_hint": "bt別の予測確率vs実的中率の定期報告。判定ではなく参照用"
-      },
-      {
-        "kind": "PAYOUT_RATIO_WEIRD",
-        "severity": "WARN",
-        "key": "PAYOUT_RATIO_WEIRD|pid=3634 bet=200 odds=3.5 payout=200 ratio=0.29",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:06",
-        "fix_hint": "同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視"
-      },
-      {
-        "kind": "PAYOUT_RATIO_WEIRD",
-        "severity": "WARN",
-        "key": "PAYOUT_RATIO_WEIRD|pid=3641 bet=200 odds=2.6 payout=660 ratio=1.27",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:06",
-        "fix_hint": "同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視"
-      },
-      {
-        "kind": "PAYOUT_RATIO_WEIRD",
-        "severity": "WARN",
-        "key": "PAYOUT_RATIO_WEIRD|pid=3647 bet=300 odds=4.0 payout=330 ratio=0.28",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:06",
-        "fix_hint": "同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視"
-      },
-      {
-        "kind": "PAYOUT_RATIO_WEIRD",
-        "severity": "WARN",
-        "key": "PAYOUT_RATIO_WEIRD|pid=3706 bet=300 odds=18.3 payout=360 ratio=0.07",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:06",
-        "fix_hint": "同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視"
-      },
-      {
-        "kind": "PAYOUT_RATIO_WEIRD",
-        "severity": "WARN",
-        "key": "PAYOUT_RATIO_WEIRD|pid=3716 bet=200 odds=2.1 payout=520 ratio=1.24",
-        "count": 1,
-        "last_at": "2026-12-29T06:00:06",
-        "fix_hint": "同着分割 or 直前オッズ崩落の実現象。CRITICAL ではない、件数のみ監視"
       }
     ],
     "golden_signals": {
