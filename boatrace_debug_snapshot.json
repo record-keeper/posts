@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:50:01.754888+09:00",
+  "generated_at": "2026-12-30T21:00:02.209953+09:00",
   "sections": {
     "environment": {
       "git_sha": "<error: Command '['git', '-C', '/opt/boa",
@@ -33,9 +33,9 @@
       "calibration_applied": true,
       "crontab": "# boatrace_v2 - managed by めう/Claude\nSHELL=/bin/bash\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n\n# 1分毎: 統合サイクル (run_cycle.py, flock で並行実行防止)\n* 8-23 * * * cd /opt/boatrace_v2 && flock -n /var/lock/run_cycle.lock /opt/boatrace/venv/bin/python3 run_cycle.py >> logs/run_cycle.log 2>&1\n\n# 10分毎: pending alert flush\n*/10 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 dispatch_pending.py >> logs/dispatch.log 2>&1\n\n# 10分毎: snapshot 生成 + GitHub 同期 (Claude 次セッション用)\n*/10 * * * * cd /opt/boatrace_v2 && bash sync_snapshot_to_github.sh >> logs/sync_snapshot.log 2>&1\n\n# 5分毎: 結果取得\n*/5 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 record_results.py >> logs/results.log 2>&1\n\n# 30分毎: health check\n*/30 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 health.py >> logs/health.log 2>&1\n\n# 6時: 日次総合検査\n0 6 * * *  cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 verify_all.py >> logs/verify_all.log 2>&1\n\n# 0時: 日次集計\n5 0 * * *  cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 daily_summary.py >> logs/daily.log 2>&1\n0 3 * * * find /opt -maxdepth 1 -name \"boatrace_v2.bak_*\" -mtime +7 -exec rm -rf {} \\; # backup cleanup\n\n# 30分毎: コード/DB anti-pattern 検査→alert 流入（HOOK level 自動検出）\n*/30 * * * * cd /opt/boatrace_v2 && /opt/boatrace/venv/bin/python3 tools/audit_and_emit_alerts.py >> logs/audit.log 2>&1",
       "db_size_mb": 20.64,
-      "db_mtime": "2026-12-30T20:49:04.138399+09:00",
-      "run_cycle_log_mtime": "2026-12-30T20:49:03.722394+09:00",
-      "log_tail": "port=443): Read timed out. (read timeout=10), retry in 1s\n2026-12-30 20:43:33,986 [INFO] scraper: odds_win: 6/6 parsed\n2026-12-30 20:43:33,987 [INFO] scraper: fetch_race 20/12: boats=6 odds=191/191\n2026-12-30 20:43:33,990 [INFO] predictor: CALIBRATION_MODE=on\n2026-12-30 20:43:33,990 [INFO] predictor: combos: {'win': 6, '2t': 30, '3t': 120}\n2026-12-30 20:43:33,995 [INFO] run_cycle: fetched 20/12 [final]: 156 combos\n2026-12-30 20:43:34,100 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:44:03,567 [INFO] run_cycle: === run_cycle 20:44:03 ===\n2026-12-30 20:44:03,567 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:44:03,567 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:44:03,597 [INFO] predictor: Models loaded OK\n2026-12-30 20:44:03,599 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:45:03,357 [INFO] run_cycle: === run_cycle 20:45:03 ===\n2026-12-30 20:45:03,357 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:45:03,357 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:45:03,386 [INFO] predictor: Models loaded OK\n2026-12-30 20:45:03,388 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:46:03,374 [INFO] run_cycle: === run_cycle 20:46:03 ===\n2026-12-30 20:46:03,374 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:46:03,374 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:46:03,403 [INFO] predictor: Models loaded OK\n2026-12-30 20:46:03,406 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:47:03,211 [INFO] run_cycle: === run_cycle 20:47:03 ===\n2026-12-30 20:47:03,211 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:47:03,212 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:47:03,243 [INFO] predictor: Models loaded OK\n2026-12-30 20:47:03,245 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:48:04,028 [INFO] run_cycle: === run_cycle 20:48:04 ===\n2026-12-30 20:48:04,028 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:48:04,028 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:48:04,068 [INFO] predictor: Models loaded OK\n2026-12-30 20:48:04,070 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:49:03,694 [INFO] run_cycle: === run_cycle 20:49:03 ===\n2026-12-30 20:49:03,694 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:49:03,694 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:49:03,721 [INFO] predictor: Models loaded OK\n2026-12-30 20:49:03,723 [INFO] run_cycle: run_cycle done: 0 notifications\n"
+      "db_mtime": "2026-12-30T21:00:03.983355+09:00",
+      "run_cycle_log_mtime": "2026-12-30T20:59:03.204623+09:00",
+      "log_tail": "2026-12-30 20:52:03,785 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:53:04,121 [INFO] run_cycle: === run_cycle 20:53:04 ===\n2026-12-30 20:53:04,122 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:53:04,122 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:53:04,151 [INFO] predictor: Models loaded OK\n2026-12-30 20:53:04,154 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:54:02,921 [INFO] run_cycle: === run_cycle 20:54:02 ===\n2026-12-30 20:54:02,921 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:54:02,921 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:54:02,949 [INFO] predictor: Models loaded OK\n2026-12-30 20:54:02,951 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:55:03,684 [INFO] run_cycle: === run_cycle 20:55:03 ===\n2026-12-30 20:55:03,685 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:55:03,685 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:55:03,715 [INFO] predictor: Models loaded OK\n2026-12-30 20:55:03,717 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:56:03,364 [INFO] run_cycle: === run_cycle 20:56:03 ===\n2026-12-30 20:56:03,364 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:56:03,364 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:56:03,396 [INFO] predictor: Models loaded OK\n2026-12-30 20:56:03,398 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:57:03,861 [INFO] run_cycle: === run_cycle 20:57:03 ===\n2026-12-30 20:57:03,861 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:57:03,861 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:57:03,894 [INFO] predictor: Models loaded OK\n2026-12-30 20:57:03,897 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:58:03,185 [INFO] run_cycle: === run_cycle 20:58:03 ===\n2026-12-30 20:58:03,185 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:58:03,185 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:58:03,212 [INFO] predictor: Models loaded OK\n2026-12-30 20:58:03,214 [INFO] run_cycle: run_cycle done: 0 notifications\n2026-12-30 20:59:03,167 [INFO] run_cycle: === run_cycle 20:59:03 ===\n2026-12-30 20:59:03,167 [INFO] run_cycle: bet_amount_by_trust={'S': 300, 'A': 200, 'B': 100} default=100\n2026-12-30 20:59:03,167 [INFO] run_cycle: daily_limit_by_trust={'S': 15000, 'A': 6000, 'B': 1500} default=5000\n2026-12-30 20:59:03,203 [INFO] predictor: Models loaded OK\n2026-12-30 20:59:03,205 [INFO] run_cycle: run_cycle done: 0 notifications\n"
     },
     "strategies_active": [
       {
@@ -123,11 +123,11 @@
     "alerts_24h": [
       {
         "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
-        "c": 269
+        "c": 262
       },
       {
         "kind": "FINAL_MISSING",
-        "c": 66
+        "c": 68
       },
       {
         "kind": "PSI_DRIFT_DETECTED",
@@ -178,6 +178,36 @@
     ],
     "recent_alerts": [
       {
+        "kind": "PSI_DRIFT_DETECTED",
+        "detail": "{\"bt\": \"win\", \"kind\": \"PSI_DRIFT_DETECTED\", \"n_baseline\": 111, \"n_recent\": 29, \"psi\": 0.923}",
+        "detected_at": "2026-12-30T20:57:03.951978+09:00"
+      },
+      {
+        "kind": "FINAL_MISSING",
+        "detail": "{\"deadline\": \"2026-12-30T12:04:00+09:00\", \"kind\": \"FINAL_MISSING\", \"nid\": \"2026123006041204\", \"sid\": \"S01_NAKAANA1\"}",
+        "detected_at": "2026-12-30T20:53:04.199018+09:00"
+      },
+      {
+        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
+        "detail": "{\"failures_1h\": 3, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 401}",
+        "detected_at": "2026-12-30T20:52:03.817362+09:00"
+      },
+      {
+        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
+        "detail": "{\"failures_1h\": 3, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 405}",
+        "detected_at": "2026-12-30T20:51:03.184145+09:00"
+      },
+      {
+        "kind": "FINAL_MISSING",
+        "detail": "{\"deadline\": \"2026-12-30T13:07:00+09:00\", \"kind\": \"FINAL_MISSING\", \"nid\": \"2026123004061307\", \"sid\": \"S01_NAKAANA1\"}",
+        "detected_at": "2026-12-30T20:50:04.397608+09:00"
+      },
+      {
+        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
+        "detail": "{\"failures_1h\": 3, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 402}",
+        "detected_at": "2026-12-30T20:50:04.384226+09:00"
+      },
+      {
         "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
         "detail": "{\"failures_1h\": 3, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 412}",
         "detected_at": "2026-12-30T20:49:03.756187+09:00"
@@ -196,36 +226,6 @@
         "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
         "detail": "{\"failures_1h\": 4, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 414}",
         "detected_at": "2026-12-30T20:45:03.422084+09:00"
-      },
-      {
-        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
-        "detail": "{\"failures_1h\": 4, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 422}",
-        "detected_at": "2026-12-30T20:44:03.634145+09:00"
-      },
-      {
-        "kind": "FINAL_MISSING",
-        "detail": "{\"deadline\": \"2026-12-30T11:53:00+09:00\", \"kind\": \"FINAL_MISSING\", \"nid\": \"2026123005041153\", \"sid\": \"S02_TETSUBAN\"}",
-        "detected_at": "2026-12-30T20:43:34.147415+09:00"
-      },
-      {
-        "kind": "FINAL_MISSING",
-        "detail": "{\"deadline\": \"2026-12-30T13:00:00+09:00\", \"kind\": \"FINAL_MISSING\", \"nid\": \"2026123002061300\", \"sid\": \"S00\"}",
-        "detected_at": "2026-12-30T20:43:34.147319+09:00"
-      },
-      {
-        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
-        "detail": "{\"failures_1h\": 4, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 418}",
-        "detected_at": "2026-12-30T20:43:34.133534+09:00"
-      },
-      {
-        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
-        "detail": "{\"failures_1h\": 4, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 416}",
-        "detected_at": "2026-12-30T20:41:03.591464+09:00"
-      },
-      {
-        "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
-        "detail": "{\"failures_1h\": 5, \"kind\": \"ANOMALY_SCRAPER_FAILURE_BURST\", \"log_lines_1h\": 424}",
-        "detected_at": "2026-12-30T20:40:04.280202+09:00"
       }
     ],
     "races_remaining_today": 0,
@@ -397,10 +397,18 @@
     ],
     "ai_debug_queue": [
       {
+        "kind": "CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH",
+        "severity": "WARN",
+        "key": "CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 4 件 (閾値 3)",
+        "count": 1,
+        "last_at": "2026-12-30T21:00:03",
+        "fix_hint": "scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い"
+      },
+      {
         "kind": "PSI_DRIFT_DETECTED",
         "severity": "CRITICAL",
         "key": "PSI_DRIFT_DETECTED|",
-        "count": 14,
+        "count": 24,
         "last_at": "2026-12-30T20:31:03",
         "fix_hint": "ml_prob 分布の PSI>0.25→モデル入力の分布シフト。校正テーブル再生成 or モデル再学習を検討"
       },
@@ -408,7 +416,7 @@
         "kind": "STRATEGY_CI_FAIL",
         "severity": "CRITICAL",
         "key": "STRATEGY_CI_FAIL|",
-        "count": 14,
+        "count": 24,
         "last_at": "2026-12-30T20:31:03",
         "fix_hint": "grid戦略のOOS CI下限<1.0→論文基準で赤字リスク。strategies.json確認"
       },
@@ -424,7 +432,7 @@
         "kind": "ANOMALY_SCRAPER_FAILURE_BURST",
         "severity": "WARN",
         "key": "ANOMALY_SCRAPER_FAILURE_BURST|",
-        "count": 18,
+        "count": 21,
         "last_at": "2026-12-30T20:25:21",
         "fix_hint": "直近1h でscraper 3-retry 全敗多発。boatrace.jp 側timeout / IP ban / DDoS"
       },
@@ -490,14 +498,6 @@
         "key": "CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 15 件 (閾値 3)",
         "count": 1,
         "last_at": "2026-12-30T11:30:03",
-        "fix_hint": "scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い"
-      },
-      {
-        "kind": "CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH",
-        "severity": "WARN",
-        "key": "CODE_AUDIT_SCRAPER_FAILURE_RATE_HIGH|直近 500 log行 で 3-retry 全敗 4 件 (閾値 3)",
-        "count": 1,
-        "last_at": "2026-12-30T10:30:02",
         "fix_hint": "scraper 3-retry 全敗多発。boatrace.jp timeout or IP ban 疑い"
       },
       {
